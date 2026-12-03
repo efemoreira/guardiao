@@ -18,6 +18,10 @@ export const faqSectionStrings: FaqSectionStrings = {
       answer: "O valor da recarga de extintores varia de acordo com o tipo e a capacidade do equipamento. O Vigia acompanha vencimentos, sem recarga inclusa. Essencial e Completo incluem recarga de equipamentos elegíveis, além de inspeções. Também atendemos serviços avulsos. Fale com a gente no WhatsApp para um orçamento personalizado."
     },
     {
+      question: "Usei meu extintor. A recarga está inclusa no plano?",
+      answer: "Sim. Nos planos Essencial e Completo, se o extintor for elegível e você ainda não tiver usado a recarga anual inclusa dele, pode solicitar a recarga após o uso. Essa recarga antecipa a que estava prevista para o fim do plano."
+    },
+    {
       question: "Vocês atendem extintores em toda a Região Metropolitana de Fortaleza e no Ceará?",
       answer: "Sim. Atendemos Fortaleza e a Região Metropolitana, e também atendemos demandas em outras cidades do Ceará mediante consulta. Basta chamar no WhatsApp informando sua localização."
     },
