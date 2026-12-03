@@ -43,7 +43,7 @@ export default function CookiesPage() {
       <p>
         Dúvidas sobre o uso de cookies podem ser enviadas para{' '}
         <a href="mailto:contato@guardiaoextintores.com.br">contato@guardiaoextintores.com.br</a> ou pelo WhatsApp{' '}
-        <a href="https://wa.me/558588040691" target="_blank" rel="noopener noreferrer">(85) 8804-0691</a>.
+        <a href="https://wa.me/5585988040691" target="_blank" rel="noopener noreferrer">(85) 98804-0691</a>.
       </p>
     </LegalContent>
   );

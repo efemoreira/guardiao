@@ -49,11 +49,11 @@ export const footerStrings: FooterStrings = {
   showNewsletterColumn: false, // Desabilitado temporariamente - conteúdo em desenvolvimento
   contactInfo: {
     address: "Fortaleza, CE",
-    phone: "(85) 8804-0691",
+    phone: "(85) 98804-0691",
     email: "contato@guardiaoextintores.com.br"
   },
   socialMediaLinks: [
-    { platform: "WhatsApp", url: "https://wa.me/558588040691", icon: "FaWhatsapp" },
+    { platform: "WhatsApp", url: "https://wa.me/5585988040691", icon: "FaWhatsapp" },
   ],
   servicesColumn: {
     title: "Nossos Serviços",

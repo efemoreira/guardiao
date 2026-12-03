@@ -14,6 +14,6 @@ export const landingHeroStrings: LandingHeroStrings = {
   subtitle: "Fortaleza e região metropolitana",
   description: "Inspeção gratuita com laudo do que está vencido. Depois, você escolhe: recarga, extintores novos ou um plano de acompanhamento.",
   buttonText: "Quero inspeção gratuita",
-  phoneNumber: "(85) 8804-0691",
+  phoneNumber: "(85) 98804-0691",
   message: "Oi! Vi o anúncio e quero agendar a inspeção gratuita.",
 };
