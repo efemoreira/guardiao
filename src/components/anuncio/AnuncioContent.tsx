@@ -17,12 +17,12 @@ const AnuncioContent: React.FC = () => {
   return (
     <AnuncioLayout>
       <SectionView name="anuncio_hero" id="inspecao">
-        <LandingHero />
+        <LandingHero campaign />
       </SectionView>
       <CredentialsStrip />
       <SectionView name="anuncio_como_funciona" id="how-it-works"><ComoFuncionaSection /></SectionView>
-      <SectionView name="anuncio_preview"><ServicePreview whatsapp /></SectionView>
-      <SectionView name="anuncio_pricing" id="planos"><PricingSection whatsapp /></SectionView>
+      <SectionView name="anuncio_preview"><ServicePreview /></SectionView>
+      <SectionView name="anuncio_pricing" id="planos"><PricingSection /></SectionView>
       <SectionView name="anuncio_avulsos" id="servicos"><AvulsosSection /></SectionView>
       <SectionView name="anuncio_trust" id="quem-somos"><TrustSection /></SectionView>
       <details className="mx-auto max-w-6xl border-t border-slate-200 px-4 py-5">

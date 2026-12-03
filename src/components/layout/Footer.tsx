@@ -87,9 +87,9 @@ const ContactSection: React.FC<{ contactInfo: ContactInfo; socialMediaLinks: Soc
       </div>
       <div className="flex flex-col items-center">
         <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center mb-3">
-          <Icon icon="FaPhoneAlt" className="text-white text-lg" />
+          <Icon icon="FaWhatsapp" className="text-white text-lg" />
         </div>
-        <p className="font-semibold">Telefone</p>
+        <p className="font-semibold">WhatsApp</p>
         <a
           href={generateWhatsAppLink(contactInfo.phone, "Olá! Gostaria de saber mais sobre os serviços da Guardião Extintores.")}
           target="_blank"

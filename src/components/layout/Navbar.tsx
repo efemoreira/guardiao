@@ -64,22 +64,7 @@ const Navbar: React.FC<NavbarProps> = ({
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSticky, setIsSticky] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
-  const [windowWidth, setWindowWidth] = useState(0);
-  
-  useEffect(() => {
-    // Inicializar o windowWidth somente no cliente
-    setWindowWidth(window.innerWidth);
-    
-    const handleResize = () => {
-      setWindowWidth(window.innerWidth);
-    };
-    
-    window.addEventListener('resize', handleResize);
-    return () => {
-      window.removeEventListener('resize', handleResize);
-    };
-  }, []);
-  
+
   useEffect(() => {
     const handleScroll = () => {
       if (window.scrollY > 300) {
@@ -152,35 +137,6 @@ const Navbar: React.FC<NavbarProps> = ({
     }
   };
 
-  // Função para renderizar informações de contato com base no tamanho da tela
-  const renderContactInfo = () => {
-    if (!contactInfo || windowWidth === 0) return null; // Evita renderizar com windowWidth inválido
-    
-    // Tela grande: mostrar texto e telefone
-    if (windowWidth >= 1500) {
-      return (
-        <div className="flex items-center">
-          <Icon icon={contactInfo.icon} className="text-primary mr-3 text-2xl" />
-          <div>
-            <p className="text-base font-medium text-gray-600">{contactInfo.text}</p>
-            <a
-              href={generateWhatsAppLink(contactInfo.phone, "Olá! Gostaria de saber mais sobre os serviços da Guardião Extintores.")}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackWhatsAppClick('navbar_desktop_phone')}
-              className="text-black font-bold text-2xl hover:text-primary transition-colors"
-            >
-              {contactInfo.phone}
-            </a>
-          </div>
-        </div>
-      );
-    }
-    
-    // Tela pequena: já está coberta pelo menu mobile
-    return null;
-  };
-
   return (
     <nav className={`bg-white shadow-navbar border-t-[5px] border-t-primary sticky z-50 ${
       isSticky ? 'top-0 transition-all duration-300' : 'top-[-100px] transition-all duration-300'
@@ -201,6 +157,20 @@ const Navbar: React.FC<NavbarProps> = ({
               )}
             </span>
           </Link>
+
+          {contactInfo && (
+            <a
+              href={generateWhatsAppLink(contactInfo.phone, 'Oi! Vim pelo site da Guardião e preciso de ajuda com extintores.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackWhatsAppClick('navbar_whatsapp')}
+              aria-label="Falar no WhatsApp"
+              className="ml-auto mr-3 inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg bg-green-700 px-3 font-semibold text-white hover:bg-green-800 lg:order-last lg:ml-0 lg:mr-0"
+            >
+              <Icon icon="FaWhatsapp" className="text-xl" />
+              <span className="hidden sm:inline">WhatsApp</span>
+            </a>
+          )}
 
           {/* Botão do menu mobile */}
           <button
@@ -240,8 +210,6 @@ const Navbar: React.FC<NavbarProps> = ({
               ))}
             </div>
 
-            {/* Informações de contato */}
-            {renderContactInfo()}
           </div>
           
           {/* Menu mobile */}
@@ -258,24 +226,7 @@ const Navbar: React.FC<NavbarProps> = ({
                   isMobile={true}
                 />
               ))}
-              
-              {contactInfo && (
-                <div className="flex items-center mt-4 pt-4 border-t border-gray-200">
-                  <Icon icon={contactInfo.icon} className="text-primary mr-3 text-2xl flex-shrink-0" />
-                  <div className="flex-grow">
-                    <p className="text-base font-medium text-gray-600 mb-0.5">{contactInfo.text}</p>
-                    <a
-                      href={generateWhatsAppLink(contactInfo.phone, "Olá! Gostaria de saber mais sobre os serviços da Guardião Extintores.")}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => trackWhatsAppClick('navbar_mobile_phone')}
-                      className="text-primary font-bold text-xl break-words hover:text-cyan-600 transition-colors"
-                    >
-                      {contactInfo.phone}
-                    </a>
-                  </div>
-                </div>
-              )}
+
             </div>
           </div>
         </div>

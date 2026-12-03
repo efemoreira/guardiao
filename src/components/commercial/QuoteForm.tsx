@@ -70,7 +70,16 @@ export default function QuoteForm() {
         <div className="mb-7 max-w-2xl">
           <p className="mb-2 text-sm font-bold uppercase tracking-wider text-red-700">Seu próximo passo</p>
           <h2 className="text-3xl font-bold text-secondary md:text-4xl">O que você precisa resolver?</h2>
-          <p className="mt-3 text-slate-600">Prepare seu pedido em um minuto. A equipe confirma as condições pelo WhatsApp, sem contratação automática.</p>
+          <a
+            href={generateWhatsAppLink(CONTACT.whatsapp, 'Oi! Vim pelo site da Guardião e quero ajuda para fazer um orçamento de extintores.')}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackWhatsAppClick('quote_direct')}
+            className="mt-4 inline-flex rounded-lg bg-green-700 px-5 py-3 font-bold text-white hover:bg-green-800"
+          >
+            Pedir orçamento no WhatsApp
+          </a>
+          <p className="mt-4 text-slate-600">Se preferir, preencha os detalhes abaixo para enviar um resumo na conversa.</p>
         </div>
         <form onSubmit={submit} onChange={() => setPreparedLink('')} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-8">
           <fieldset>

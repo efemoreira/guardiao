@@ -33,8 +33,6 @@ export interface PricingSectionProps {
   description?: string;
   plans?: PricingPlan[];
   backgroundColor?: string;
-  /** Na landing de anúncio, o simulador manda direto para o WhatsApp. */
-  whatsapp?: boolean;
 }
 
 const PriceCard: React.FC<PricingPlan> = ({
@@ -116,6 +114,8 @@ const PriceCard: React.FC<PricingPlan> = ({
         </details>
         <a
           href={generateWhatsAppLink(buttonLink, `Quero saber mais sobre o plano ${name}`)}
+          target="_blank"
+          rel="noopener noreferrer"
           onClick={() => trackWhatsAppClick(`pricing_plan_${name.toLowerCase()}`)}
           className="mt-4 inline-flex items-center group relative text-gray-800 hover:text-primary transition-all duration-300"
         >
@@ -134,7 +134,6 @@ const PricingSection: React.FC<PricingSectionProps> = ({
   description = pricingSectionStrings.description,
   plans = pricingSectionStrings.plans,
   backgroundColor = pricingSectionStrings.backgroundColor,
-  whatsapp = false,
 }) => {
   return (
     <section className={`py-16 ${backgroundColor}`}>
@@ -157,7 +156,7 @@ const PricingSection: React.FC<PricingSectionProps> = ({
           ))}
         </div>
         <p className="mx-auto mt-5 max-w-4xl text-sm text-slate-600">{PLAN_ELIGIBILITY} Vigia não inclui recarga. No Completo, 48h úteis é o prazo de diagnóstico, não de conclusão do reparo.</p>
-        <PlanSimulator whatsapp={whatsapp} />
+        <PlanSimulator />
       </div>
     </section>
   );
