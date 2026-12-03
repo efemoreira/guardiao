@@ -4,6 +4,7 @@ import React, { ReactNode } from 'react';
 import Link from 'next/link';
 import { Icon } from '../../utils/IconUtil';
 import Footer from '../layout/Footer';
+import BrandMark from '../shared/BrandMark';
 import WhatsAppFloatingButton from '../shared/WhatsAppFloatingButton';
 import MobileStickyCta from './MobileStickyCta';
 import { trackWhatsAppClick } from '../../lib/analytics';
@@ -21,8 +22,9 @@ const AnuncioLayout: React.FC<AnuncioLayoutProps> = ({ children }) => {
     <>
       <header className="bg-secondary py-4">
         <div className="container mx-auto px-4 flex justify-between items-center">
-          <span className="text-white font-bold text-xl">
-            Guardião <span className="text-red-300">Extintores</span>
+          <span className="flex items-center gap-3 text-lg font-bold text-white sm:text-xl">
+            <BrandMark className="size-11 shrink-0 rounded-md" />
+            <span>Guardião <span className="text-red-300">Extintores</span></span>
           </span>
           <Link
             href={generateWhatsAppLink(phoneNumber, message)}

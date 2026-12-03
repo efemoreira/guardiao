@@ -4,7 +4,7 @@ export const organizationSchema = {
   "@type": "Organization",
   "name": "Guardião Extintores",
   "url": "https://guardiaoextintores.com.br",
-  "logo": "https://guardiaoextintores.com.br/img/logo-guardiao.png",
+  "logo": "https://guardiaoextintores.com.br/img/guardiao-marca.webp",
   "contactPoint": {
     "@type": "ContactPoint",
     "telephone": "+5585988040691",
@@ -21,7 +21,7 @@ export const localBusinessSchema = {
   "@type": "LocalBusiness",
   "@id": "https://guardiaoextintores.com.br/#localbusiness",
   "name": "Guardião Extintores",
-  "image": "https://guardiaoextintores.com.br/img/logo-guardiao.png",
+  "image": "https://guardiaoextintores.com.br/img/guardiao-marca.webp",
   "url": "https://guardiaoextintores.com.br",
   "telephone": "+5585988040691",
   "email": "contato@guardiaoextintores.com.br",

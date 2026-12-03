@@ -3,6 +3,7 @@ import { Icon } from '../../utils/IconUtil';
 import NavItem from '../ui/NavItem';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
+import BrandMark from '../shared/BrandMark';
 import { navbarStrings } from '../../lib/defaultStrings/navbarStrings';
 import { generateWhatsAppLink } from '../../lib/utils/utils';
 import { trackWhatsAppClick } from '../../lib/analytics';
@@ -190,12 +191,15 @@ const Navbar: React.FC<NavbarProps> = ({
           {/* Logo à esquerda */}
           <Link
             href={logo.path}
-            className="bg-primary px-6 py-3 lg:px-12 lg:py-4 flex flex-col items-center"
+            className="flex items-center gap-2.5 bg-secondary px-3 py-2.5 text-white sm:px-5 lg:gap-3"
           >
-            <h2 className="text-white font-bold text-xl lg:text-3xl text-center w-full">{logo.text}</h2>
-            {logo.subtext && (
-              <h3 className="text-white font-semibold text-sm lg:text-xl text-center w-full tracking-widest">{logo.subtext}</h3>
-            )}
+            <BrandMark className="size-11 shrink-0 rounded-md lg:size-14" />
+            <span className="flex flex-col">
+              <span className="text-xl font-bold leading-none lg:text-2xl">{logo.text}</span>
+              {logo.subtext && (
+                <span className="mt-1 text-xs font-semibold tracking-widest text-red-200">{logo.subtext}</span>
+              )}
+            </span>
           </Link>
 
           {/* Botão do menu mobile */}

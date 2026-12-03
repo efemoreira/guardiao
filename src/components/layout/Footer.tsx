@@ -2,6 +2,7 @@ import { PREFERENCES_EVENT } from '@/lib/consent';
 import React from 'react';
 import { Icon } from '../../utils/IconUtil';
 import Link from 'next/link';
+import BrandMark from '../shared/BrandMark';
 import { footerStrings } from '../../lib/defaultStrings/footerStrings';
 import { generateWhatsAppLink } from '../../lib/utils/utils';
 import { trackWhatsAppClick } from '../../lib/analytics';
@@ -156,8 +157,12 @@ const NewsletterSection: React.FC<{ title: string; text: string; placeholder: st
 const CopyrightSection: React.FC<{ copyright: CopyrightInfo }> = ({ copyright }) => (
   <div className="py-4 border-t border-gray-700" style={{ position: 'relative', zIndex: 2 }}>
     <div className="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center">
-      <div className="mb-4 md:mb-0 text-center md:text-left">
-        <p>&copy; {new Date().getFullYear()} <Link href="/" className="text-red-300 hover:underline">{copyright.companyName}</Link>, Todos os Direitos Reservados.</p>
+      <div className="mb-4 text-center md:mb-0 md:text-left">
+        <Link href="/" className="mb-2 inline-flex items-center gap-2 text-red-300 hover:underline">
+          <BrandMark className="size-10 shrink-0 rounded-md" />
+          {copyright.companyName}
+        </Link>
+        <p>&copy; {new Date().getFullYear()} Todos os Direitos Reservados.</p>
         {copyright.cnpj && (
           <p className="text-sm text-gray-400">FELIPE SILVA MOREIRA · Faço por Você - Serviços · CNPJ: {copyright.cnpj}</p>
         )}

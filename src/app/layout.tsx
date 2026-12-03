@@ -56,18 +56,18 @@ export const metadata: Metadata = {
     siteName: "Guardião Extintores",
     images: [
       {
-        url: "/img/herobanner2.jpg",
-        width: 1200,
-        height: 628,
-        alt: "Guardião Extintores - Recarga e Manutenção de Extintores em Fortaleza-CE",
+        url: "/img/guardiao-marca.webp",
+        width: 512,
+        height: 512,
+        alt: "Marca da Guardião Extintores",
       },
     ],
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: "Extintores e Recarga de Extintores em Fortaleza-CE | Guardião Extintores",
     description: "Recarga, inspeção e manutenção de extintores em Fortaleza e todo o Ceará. Mais de 14 anos de experiência.",
-    images: ["/img/herobanner2.jpg"],
+    images: ["/img/guardiao-marca.webp"],
   },
 };
 
