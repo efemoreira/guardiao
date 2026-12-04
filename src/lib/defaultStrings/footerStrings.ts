@@ -58,7 +58,7 @@ export const footerStrings: FooterStrings = {
   servicesColumn: {
     title: "Nossos Serviços",
     links: [
-      { text: "Inspeção de Extintores", url: "/orcamento?servico=inspecao" },
+      { text: "Inspeção de Extintores", url: "/anuncio" },
       { text: "Recarga de Extintores", url: "/orcamento?servico=recarga" },
       { text: "Extintores Novos", url: "/orcamento?servico=compra" },
       { text: "Sinalização de Segurança", url: "/#services" },
