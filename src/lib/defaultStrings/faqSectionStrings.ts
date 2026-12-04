@@ -10,12 +10,16 @@ export interface FaqSectionStrings {
 }
 
 export const faqSectionStrings: FaqSectionStrings = {
-  title: "Perguntas Frequentes sobre Extintores em Fortaleza e no Ceará",
+  title: "Perguntas frequentes sobre extintores",
   subtitle: "Tire Suas Dúvidas",
   items: [
     {
       question: "Quanto custa a recarga de extintores em Fortaleza?",
       answer: "O valor da recarga de extintores varia de acordo com o tipo e a capacidade do equipamento. O Vigia acompanha vencimentos, sem recarga inclusa. Essencial e Completo incluem recarga de equipamentos elegíveis, além de inspeções. Também atendemos serviços avulsos. Fale com a gente no WhatsApp para um orçamento personalizado."
+    },
+    {
+      question: "Como agendar a inspeção gratuita?",
+      answer: "Fale com a equipe pelo WhatsApp e informe sua cidade, bairro e a quantidade de extintores, se souber. A gratuidade depende da confirmação do local e da agenda."
     },
     {
       question: "Usei meu extintor. A recarga está inclusa no plano?",

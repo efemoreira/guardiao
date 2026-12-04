@@ -3,6 +3,7 @@
 import React, { ReactNode } from 'react';
 import Link from 'next/link';
 import { Icon } from '../../utils/IconUtil';
+import { CONTACT } from '@/lib/catalog';
 import Footer from '../layout/Footer';
 import BrandMark from '../shared/BrandMark';
 import WhatsAppFloatingButton from '../shared/WhatsAppFloatingButton';
@@ -12,27 +13,28 @@ import { generateWhatsAppLink } from '../../lib/utils/utils';
 
 interface AnuncioLayoutProps {
   children: ReactNode;
+  campaign?: boolean;
 }
 
-const phoneNumber = '(85) 98804-0691';
-const message = 'Oi! Vi o anúncio da Guardião Extintores e quero falar com vocês.';
-
-const AnuncioLayout: React.FC<AnuncioLayoutProps> = ({ children }) => {
+const AnuncioLayout: React.FC<AnuncioLayoutProps> = ({ children, campaign = false }) => {
+  const message = campaign
+    ? 'Oi! Vi o anúncio da Guardião Extintores e quero falar com vocês.'
+    : 'Oi! Vim pelo site da Guardião e quero falar sobre um orçamento.';
   return (
     <>
-      <header className="bg-secondary py-4">
-        <div className="container mx-auto px-4 flex justify-between items-center">
-          <span className="flex items-center gap-3 text-lg font-bold text-white sm:text-xl">
+      <header className="border-b border-white/10 bg-secondary py-3">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+          <Link href="/" className="flex items-center gap-3 text-lg font-bold text-white sm:text-xl">
             <BrandMark className="size-11 shrink-0 rounded-md" />
             <span>Guardião <span className="text-red-300">Extintores</span></span>
-          </span>
+          </Link>
           <Link
-            href={generateWhatsAppLink(phoneNumber, message)}
+            href={generateWhatsAppLink(CONTACT.whatsapp, message)}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackWhatsAppClick('anuncio_header')}
+            onClick={() => trackWhatsAppClick(campaign ? 'anuncio_header' : 'quote_header')}
             aria-label="Conversar com a equipe no WhatsApp"
-            className="inline-flex items-center gap-2 bg-primary text-white py-2 px-4 font-bold hover:opacity-90 transition duration-300"
+            className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-green-700 px-3 font-semibold text-white hover:bg-green-800"
           >
             <Icon icon="FaWhatsapp" />
             <span className="hidden sm:inline">Falar no WhatsApp</span>
@@ -42,9 +44,9 @@ const AnuncioLayout: React.FC<AnuncioLayoutProps> = ({ children }) => {
       <main id="conteudo">{children}</main>
       <Footer />
       {/* Espaço no mobile para a barra sticky não cobrir o final do conteúdo */}
-      <div className="h-20 md:hidden" aria-hidden="true" />
-      <WhatsAppFloatingButton desktopOnly />
-      <MobileStickyCta />
+      {campaign && <div className="h-20 md:hidden" aria-hidden="true" />}
+      <WhatsAppFloatingButton desktopOnly={campaign} />
+      {campaign && <MobileStickyCta />}
     </>
   );
 };

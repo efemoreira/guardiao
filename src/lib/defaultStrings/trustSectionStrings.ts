@@ -33,7 +33,7 @@ export const trustSectionStrings: TrustSectionStrings = {
     },
     {
       icon: "FaStamp",
-      title: "Certificado de Conformidade CBMCE",
+      title: "Assessoria para o certificado do CBMCE",
       description: "Assessoria de organização e acompanhamento do processo junto ao Corpo de Bombeiros",
     },
   ],

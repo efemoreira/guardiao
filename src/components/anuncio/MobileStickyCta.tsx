@@ -22,7 +22,7 @@ const MobileStickyCta: React.FC = () => {
         className="flex-1 inline-flex items-center justify-center gap-2 bg-green-700 text-white py-3 font-bold rounded hover:bg-green-800 transition duration-300"
       >
         <Icon icon="FaWhatsapp" className="text-xl" />
-        Falar no WhatsApp
+        Agendar inspeção pelo WhatsApp
       </Link>
     </div>
   );

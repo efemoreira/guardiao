@@ -1,12 +1,10 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { avulsosSectionStrings, AvulsoServiceItem } from '../../lib/defaultStrings/avulsosSectionStrings';
 import { trackWhatsAppClick } from '../../lib/analytics';
 import { generateWhatsAppLink } from '../../lib/utils/utils';
 
 interface AvulsosSectionProps {
-  subtitle?: string;
   title?: string;
   description?: string;
   items?: AvulsoServiceItem[];
@@ -17,7 +15,6 @@ interface AvulsosSectionProps {
 }
 
 const AvulsosSection: React.FC<AvulsosSectionProps> = ({
-  subtitle = avulsosSectionStrings.subtitle,
   title = avulsosSectionStrings.title,
   description = avulsosSectionStrings.description,
   items = avulsosSectionStrings.items,
@@ -28,75 +25,40 @@ const AvulsosSection: React.FC<AvulsosSectionProps> = ({
 }) => {
   return (
     <section className="py-12 md:py-16 bg-gray-50">
-      <div className="container mx-auto px-4 max-w-3xl">
-        <motion.div
-          className="text-center mb-10"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <h6 className="text-cyan-700 uppercase font-bold mb-2">{subtitle}</h6>
-          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 mb-4">{title}</h2>
-          <p className="text-gray-600">{description}</p>
-        </motion.div>
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="mb-6">
+          <h2 className="text-3xl font-bold tracking-tight text-secondary md:text-4xl">{title}</h2>
+          <p className="mt-3 text-slate-600">{description}</p>
+        </div>
 
-        <details className="rounded-xl border border-slate-200 bg-white p-4">
-          <summary className="cursor-pointer font-semibold text-secondary">Ver preços de recarga e outros serviços</summary>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-        >
-          {/* Mobile: lista de cards empilhados */}
-          <ul className="md:hidden flex flex-col gap-2">
-            {items.map((item) => (
-              <li
-                key={item.id}
-                className="bg-white border border-gray-200 px-4 py-3 flex justify-between items-center"
-              >
-                <span className="text-gray-700 text-sm pr-4">{item.name}</span>
-                <span className={`font-bold text-sm whitespace-nowrap ${item.price === 'Grátis' ? 'text-green-600' : 'text-gray-900'}`}>
-                  {item.price}
-                </span>
-              </li>
-            ))}
-          </ul>
-
-          {/* Desktop md+: tabela */}
-          <div className="hidden md:block overflow-x-auto bg-white shadow-sm border border-gray-200">
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="bg-secondary text-white">
-                  <th className="py-3 px-4 font-bold">Serviço</th>
-                  <th className="py-3 px-4 font-bold text-right">Preço</th>
+        <details className="rounded-xl border border-slate-200 bg-white">
+          <summary className="cursor-pointer px-4 py-4 font-semibold text-secondary">Ver preços de recarga e outros serviços</summary>
+          <table className="w-full text-left text-sm sm:text-base">
+            <thead className="border-y border-slate-200 bg-slate-50 text-secondary">
+              <tr>
+                <th scope="col" className="px-4 py-3">Serviço</th>
+                <th scope="col" className="px-4 py-3 text-right">Preço</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {items.map(item => (
+                <tr key={item.id}>
+                  <th scope="row" className="px-4 py-3 font-normal text-slate-700">{item.name}</th>
+                  <td className="whitespace-nowrap px-4 py-3 text-right font-bold text-secondary">{item.price}</td>
                 </tr>
-              </thead>
-              <tbody>
-                {items.map((item) => (
-                  <tr key={item.id} className="even:bg-gray-50 odd:bg-white border-b border-gray-100">
-                    <td className="py-3 px-4 text-gray-700">{item.name}</td>
-                    <td className={`py-3 px-4 text-right font-bold ${item.price === 'Grátis' ? 'text-green-600' : 'text-gray-900'}`}>
-                      {item.price}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </motion.div>
-
+              ))}
+            </tbody>
+          </table>
         </details>
         <p className="text-sm text-gray-500 mt-4">{note}</p>
 
-        <div className="text-center mt-8">
+        <div className="mt-6">
           <Link
             href={generateWhatsAppLink(ctaLink, ctaMessage)}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackWhatsAppClick('landing_avulsos_cta')}
-            className="inline-block bg-primary text-white py-3 px-6 font-bold hover:opacity-90 transition duration-300"
+            className="inline-flex min-h-11 items-center rounded-lg bg-primary px-5 py-3 font-bold text-white hover:bg-red-800"
           >
             {ctaText}
           </Link>

@@ -25,11 +25,11 @@ export interface NavbarStrings {
 
 export const navbarStrings: NavbarStrings = {
   items: [
-    { id: 'home', label: 'Home', type: 'section' },
-    { id: 'about', label: 'Sobre', type: 'section' },
-    { id: 'services', label: 'Serviços', type: 'section' },
-    { id: 'features', label: 'Diferenciais', type: 'section' },
+    { id: 'servicos', label: 'Serviços', type: 'section' },
     { id: 'pricing', label: 'Planos', type: 'section' },
+    { id: 'how-it-works', label: 'Como funciona', type: 'section' },
+    { id: 'about', label: 'Sobre', type: 'section' },
+    { id: 'faq', label: 'Dúvidas', type: 'section' },
   ],
   logo: {
     text: 'Guardião',
