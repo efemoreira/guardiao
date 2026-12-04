@@ -7,24 +7,27 @@ import { Icon } from '@/utils/IconUtil';
 
 const services = [
   {
-    title: 'Recarga de extintores',
-    description: 'Consulte o valor pelo tipo e pela capacidade do seu equipamento.',
+    title: 'Recarregar extintores',
+    description: 'Para equipamentos usados ou com manutenção vencida. A equipe confirma se a recarga é indicada.',
+    tip: 'Se puder, envie uma foto da etiqueta.',
     image: '/img/servicos/recarga-ilustrativa.webp',
     key: 'recarga',
     action: 'Cotar recarga',
     message: 'Gostaria de um orçamento de recarga para meus extintores.',
   },
   {
-    title: 'Extintores novos',
-    description: 'Peça ajuda para escolher os equipamentos para o seu imóvel.',
+    title: 'Comprar extintores novos',
+    description: 'Para equipar um imóvel ou substituir extintores. A equipe orienta sobre tipo e capacidade.',
+    tip: 'Informe o tipo de imóvel e a quantidade, se souber.',
     image: '/img/servicos/venda-ilustrativa.webp',
     key: 'compra',
     action: 'Cotar extintores novos',
     message: 'Gostaria de um orçamento para comprar extintores novos.',
   },
   {
-    title: 'Inspeção de extintores',
-    description: 'Confira o estado dos equipamentos e descubra o que precisa de manutenção.',
+    title: 'Inspecionar extintores',
+    description: 'Para saber quais equipamentos precisam de recarga, troca ou outro serviço.',
+    tip: 'Informe a cidade e o bairro para consultar a agenda.',
     image: '/img/servicos/inspecao-ilustrativa.webp',
     key: 'inspecao',
     action: 'Solicitar inspeção',
@@ -37,34 +40,37 @@ export default function ServiceCards() {
     <section id="servicos" className="bg-slate-50 py-12 md:py-16" aria-labelledby="servicos-titulo">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
-          <h2 id="servicos-titulo" className="text-3xl font-bold tracking-tight text-secondary md:text-4xl">Como podemos ajudar?</h2>
+          <div>
+            <h2 id="servicos-titulo" className="text-3xl font-bold tracking-tight text-secondary md:text-4xl">Como podemos ajudar?</h2>
+          </div>
           <a href="#services" className="font-semibold text-red-800 underline underline-offset-4">Ver tabela de preços avulsos</a>
         </div>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 lg:grid-cols-3">
           {services.map(service => (
-            <article key={service.key} className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white">
-              <div className="relative aspect-[16/9] bg-slate-100">
-                <Image src={service.image} alt="" fill sizes="(min-width: 1152px) 355px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+            <article key={service.key} className="grid overflow-hidden rounded-2xl border border-slate-200 bg-white md:grid-cols-[minmax(0,1fr)_minmax(0,1.8fr)] lg:flex lg:flex-col">
+              <div className="relative aspect-video bg-slate-100 md:aspect-auto lg:aspect-video">
+                <Image src={service.image} alt="" fill sizes="(min-width: 1152px) 355px, (min-width: 768px) 33vw, 100vw" className="object-cover object-[center_35%]" />
               </div>
-              <div className="flex flex-1 flex-col p-5">
+              <div className="flex min-w-0 flex-1 flex-col px-5 pt-5 pb-3">
                 <h3 className="text-xl font-bold text-secondary">{service.title}</h3>
                 <p className="mb-4 mt-2 text-slate-600">{service.description}</p>
-                <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1">
+                <p className="mb-4 mt-auto border-t border-slate-200 pt-3 text-sm text-slate-600">{service.tip}</p>
+                <div className="grid gap-1 md:flex md:flex-wrap md:items-center md:gap-x-4 lg:grid">
                   <a
                     href={generateWhatsAppLink(CONTACT.whatsapp, `Olá! Vim pelo site da Guardião. ${service.message}`)}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${service.action} pelo WhatsApp`}
                     onClick={() => trackWhatsAppClick(`home_service_${service.key}`)}
-                    className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-green-700 px-3 font-semibold text-white hover:bg-green-800"
+                    className="flex min-h-11 items-center justify-center gap-2 rounded-lg bg-green-700 px-3 py-2 text-center font-semibold text-white hover:bg-green-800"
                   >
-                    <Icon icon="FaWhatsapp" />
+                    <Icon icon="FaWhatsapp" className="shrink-0" />
                     {service.action}
                   </a>
                   <Link
                     href={`/orcamento?servico=${service.key}`}
-                    aria-label={`Detalhar pedido de ${service.title.toLowerCase()}`}
-                    className="inline-flex min-h-11 items-center font-semibold text-red-800 underline underline-offset-4"
+                    aria-label={`Detalhar pedido para ${service.title.toLowerCase()}`}
+                    className="flex min-h-11 items-center justify-center font-semibold text-slate-700 underline underline-offset-4 hover:text-secondary"
                   >
                     Detalhar pedido
                   </Link>
@@ -72,6 +78,13 @@ export default function ServiceCards() {
               </div>
             </article>
           ))}
+        </div>
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-x-5 rounded-xl border border-slate-200 bg-white px-5 py-3">
+          <div>
+            <h3 className="font-bold text-secondary">Precisa acompanhar vencimentos o ano todo?</h3>
+            <p className="mt-1 text-sm text-slate-600">Compare os planos de acompanhamento, inspeção e recarga.</p>
+          </div>
+          <a href="#pricing" className="inline-flex min-h-11 items-center font-semibold text-red-800 underline underline-offset-4">Comparar planos</a>
         </div>
       </div>
     </section>

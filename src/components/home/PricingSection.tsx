@@ -1,165 +1,84 @@
-import React from 'react';
-import { Icon } from '../../utils/IconUtil';
-import Image from 'next/image';
-import { motion } from 'framer-motion';
-import { pricingSectionStrings } from '../../lib/defaultStrings/pricingSectionStrings';
-import { generateWhatsAppLink } from '@/lib/utils/utils';
+import { calculatePlan, commercialPlans, CONTACT, formatBRL, PLAN_ELIGIBILITY } from '@/lib/catalog';
 import { trackWhatsAppClick } from '@/lib/analytics';
+import { generateWhatsAppLink } from '@/lib/utils/utils';
+import { Icon } from '@/utils/IconUtil';
 import PlanSimulator from '../commercial/PlanSimulator';
-import { PLAN_ELIGIBILITY } from '@/lib/catalog';
 
-export interface PricingPlan {
-  id: number;
-  name: string;
-  price: number;
-  currency?: string;
-  period?: string;
-  /** Sobrescreve o texto exibido após o preço (ex.: "/ extintor / mês"). Quando informado, o preço não é convertido para valor por dia. */
-  priceSuffix?: string;
-  /** Texto pequeno exibido abaixo do preço (ex.: condição de anuidade). */
-  priceNote?: string;
-  features: string[];
-  delay?: number;
-  image?: string;
-  buttonText?: string;
-  buttonLink?: string;
-  popular?: boolean;
-  textPopular?: string;
-}
-
-export interface PricingSectionProps {
-  title?: string;
-  subtitle?: string;
-  description?: string;
-  plans?: PricingPlan[];
-  backgroundColor?: string;
-}
-
-const PriceCard: React.FC<PricingPlan> = ({
-  name,
-  price,
-  currency = 'R$',
-  period = 'mês',
-  priceSuffix,
-  priceNote,
-  features,
-  delay = 0,
-  image,
-  buttonText = 'Contratar Agora',
-  buttonLink = '#',
-  popular,
-  textPopular = 'Mais popular',
-}) => {
-  // Planos com priceSuffix (ex.: "/ extintor / mês") têm preço por unidade, não anual,
-  // então não faz sentido converter para valor por dia.
-  const isPerUnit = Boolean(priceSuffix);
-
-  return (
-    <motion.div
-      className={`bg-white shadow-md flex flex-col h-full border border-gray-200 ${popular ? 'border-2 border-primary' : ''}`}
-      initial={false}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, delay }}
-    >
-      {popular && (
-        <div className="bg-primary text-white text-center py-1 text-sm font-bold">
-          {textPopular}
-        </div>
-      )}
-      <div className="border-b p-4 mb-4">
-        {image && (
-          <div className="mb-3 flex justify-center relative h-16 w-16 mx-auto">
-            <Image
-              src={image}
-              alt={name}
-              fill
-              className="object-contain"
-            />
-          </div>
-        )}
-        <h5 className="text-primary font-bold mb-1">{name}</h5>
-        <div className="text-center">
-          {isPerUnit ? (
-            <p className="text-5xl font-black flex items-baseline justify-center text-gray-900">
-              <span className="text-base align-top">{currency}</span>
-              {price.toFixed(2).replace('.', ',')}
-            </p>
-          ) : (
-            <p className="text-5xl font-black flex items-baseline justify-center text-gray-900">
-              <span className="text-base align-top">{currency}</span>
-              {price.toFixed(2).replace('.', ',')}
-              <span className="text-sm text-gray-500 ml-1">/ ano</span>
-            </p>
-          )}
-          <p className="text-sm text-gray-500 mt-1">
-            {isPerUnit
-              ? priceSuffix
-              : `Pagamento ${period === 'ano' ? 'anual' : period}`}
-          </p>
-          {priceNote && (
-            <p className="text-sm text-gray-600 mt-1">{priceNote}</p>
-          )}
-        </div>
-      </div>
-
-      <div className="p-4 pt-0 flex flex-col flex-grow">
-        <details className="flex-grow">
-          <summary className="mb-3 cursor-pointer font-semibold text-secondary">O que está incluído</summary>
-          {features.map((feature, index) => (
-            <p key={index} className="mb-2 flex items-start text-gray-700">
-              <Icon icon="FaCheck" className="mt-1 mr-3 shrink-0 text-sm text-green-700" /> {feature}
-            </p>
-          ))}
-        </details>
-        <a
-          href={generateWhatsAppLink(buttonLink, `Quero saber mais sobre o plano ${name}`)}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => trackWhatsAppClick(`pricing_plan_${name.toLowerCase()}`)}
-          className="mt-4 inline-flex items-center group relative text-gray-800 hover:text-primary transition-all duration-300"
-        >
-          <span className="mr-2">{buttonText}</span>
-          <Icon icon="FaArrowRight" className="transform transition-transform group-hover:translate-x-1" />
-          <span className="absolute -bottom-2 left-0 h-0.5 w-0 bg-primary group-hover:w-full transition-all duration-300"></span>
-        </a>
-      </div>
-    </motion.div>
-  );
+const planSummaries = {
+  vigia: 'Para receber lembretes e acompanhar vencimentos.',
+  essencial: 'Para incluir inspeções com laudo e a recarga anual.',
+  completo: 'Para incluir troca de itens de desgaste e atendimento prioritário.',
 };
 
-const PricingSection: React.FC<PricingSectionProps> = ({ 
-  title = pricingSectionStrings.title,
-  subtitle = pricingSectionStrings.subtitle,
-  description = pricingSectionStrings.description,
-  plans = pricingSectionStrings.plans,
-  backgroundColor = pricingSectionStrings.backgroundColor,
-}) => {
+export default function PricingSection() {
   return (
-    <section className={`py-16 ${backgroundColor}`}>
-      <div className="container mx-auto px-4">
-        <motion.div 
-          className="text-center mb-12"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <h6 className="text-cyan-700 uppercase font-bold mb-2">{subtitle}</h6>
-          <h2 className="text-4xl md:text-5xl font-black text-gray-900">{title}</h2>
-          {description && <p className="text-gray-600 mt-4 max-w-2xl mx-auto">{description}</p>}
-        </motion.div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {plans.map(plan => (
-            <PriceCard key={plan.id} {...plan} />
-          ))}
+    <section className="bg-slate-50 py-12 md:py-16" aria-labelledby="planos-titulo">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="mb-7">
+          <h2 id="planos-titulo" className="text-3xl font-bold tracking-tight text-secondary md:text-4xl">Compare os planos de extintores</h2>
+          <p className="mt-3 max-w-2xl text-slate-600">O Vigia tem valor fixo por cliente. Essencial e Completo são cobrados pela quantidade de extintores.</p>
         </div>
-        <p className="mx-auto mt-5 max-w-4xl text-sm text-slate-600">{PLAN_ELIGIBILITY} Vigia não inclui recarga. No Completo, 48h úteis é o prazo de diagnóstico, não de conclusão do reparo.</p>
-        <PlanSimulator />
+
+        <div className="grid gap-4 md:grid-cols-3">
+          {commercialPlans.map(plan => {
+            const annual = calculatePlan(plan.key, 1).annual;
+            return (
+              <article key={plan.key} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5">
+                <h3 className="text-xl font-bold text-secondary">{plan.name}</h3>
+                <p className="mt-2 text-slate-600 md:min-h-[4.5rem]">{planSummaries[plan.key]}</p>
+                <p className="mt-4 text-3xl font-bold tracking-tight text-secondary">{formatBRL(plan.price)}</p>
+                <p className="mt-1 font-semibold text-secondary">{plan.perExtinguisher ? 'por extintor, por mês' : 'por cliente, por ano'}</p>
+                <p className="mt-2 text-sm text-slate-600">
+                  {plan.perExtinguisher
+                    ? `À vista: ${formatBRL(annual)} por extintor, por ano.`
+                    : 'Um pagamento anual para todos os extintores.'}
+                </p>
+
+                <dl className="my-5 divide-y divide-slate-200 border-y border-slate-200 text-sm">
+                  <div className="py-2">
+                    <dt className="text-slate-600">Recarga</dt>
+                    <dd className="font-semibold text-secondary">{plan.refills ? `${plan.refills} por extintor elegível ao ano` : 'Cobrada à parte'}</dd>
+                  </div>
+                  <div className="py-2">
+                    <dt className="text-slate-600">Inspeções</dt>
+                    <dd className="font-semibold text-secondary">{plan.inspections === 1 ? '1 visual por ano' : `${plan.inspections} por ano com laudo`}</dd>
+                  </div>
+                  <div className="py-2">
+                    <dt className="text-slate-600">Desconto em serviços avulsos</dt>
+                    <dd className="font-semibold text-secondary">{plan.discount}%</dd>
+                  </div>
+                </dl>
+                <details className="mb-4">
+                  <summary className="cursor-pointer py-2 font-semibold text-secondary">Todos os benefícios do {plan.name}</summary>
+                  <ul className="list-disc space-y-2 pl-5 pt-2 text-sm text-slate-700">
+                    {plan.features.map(feature => <li key={feature}>{feature}</li>)}
+                  </ul>
+                </details>
+                <a
+                  href={generateWhatsAppLink(CONTACT.whatsapp, `Olá! Vim pelo site da Guardião e gostaria de uma proposta para o plano ${plan.name}.`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackWhatsAppClick(`pricing_plan_${plan.key}`)}
+                  className="mt-auto inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-green-700 px-3 py-2 text-center font-semibold text-white hover:bg-green-800"
+                >
+                  <Icon icon="FaWhatsapp" />
+                  Cotar {plan.name} no WhatsApp
+                </a>
+              </article>
+            );
+          })}
+        </div>
+
+        <div className="mt-5 space-y-2 text-sm text-slate-700">
+          <p>{PLAN_ELIGIBILITY}</p>
+          <p>No Completo, o prazo de até 48 horas úteis se refere ao diagnóstico.</p>
+        </div>
+
+        <details className="mt-6 rounded-xl border border-slate-200 bg-white">
+          <summary className="cursor-pointer px-5 py-4 font-bold text-secondary">Simular o valor para meus extintores</summary>
+          <PlanSimulator />
+        </details>
       </div>
     </section>
   );
-};
-
-export default PricingSection;
+}
