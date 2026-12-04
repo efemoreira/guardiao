@@ -65,11 +65,10 @@ export default function QuoteForm() {
   }
 
   return (
-    <section id="orcamento" className="scroll-mt-6 bg-slate-50 py-12 md:py-16">
-      <div className="mx-auto max-w-5xl px-4">
-        <div className="mb-7 max-w-2xl">
-          <p className="mb-2 text-sm font-bold uppercase tracking-wider text-red-700">Seu próximo passo</p>
-          <h2 className="text-3xl font-bold text-secondary md:text-4xl">O que você precisa resolver?</h2>
+    <section id="orcamento" className="site-section scroll-mt-6 bg-slate-50">
+      <div className="site-shell grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] lg:gap-10">
+        <div className="max-w-lg">
+          <h1 className="text-balance text-3xl font-bold tracking-tight text-secondary md:text-4xl">Orçamento de extintores</h1>
           <a
             href={generateWhatsAppLink(CONTACT.whatsapp, 'Oi! Vim pelo site da Guardião e quero ajuda para fazer um orçamento de extintores.')}
             target="_blank"
@@ -79,17 +78,17 @@ export default function QuoteForm() {
           >
             Pedir orçamento no WhatsApp
           </a>
-          <p className="mt-4 text-slate-600">Se preferir, preencha os detalhes abaixo para enviar um resumo na conversa.</p>
+          <p className="mt-4 text-slate-600">Use o formulário para preparar um resumo do pedido e enviar na conversa.</p>
         </div>
         <form onSubmit={submit} onChange={() => setPreparedLink('')} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-8">
           <fieldset>
             <legend className="mb-3 font-semibold text-secondary">1. Escolha o atendimento</legend>
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
               {intents.map(item => (
                 <label key={item.key} className={`cursor-pointer rounded-xl border p-3 ${intent === item.key ? 'border-red-700 bg-red-50' : 'border-slate-200'}`}>
                   <input type="radio" name="service" value={item.key} checked={intent === item.key} onChange={() => setIntent(item.key)} className="mr-2 accent-red-700" />
                   <span className="font-semibold text-secondary">{item.title}</span>
-                  <span className="mt-1 block text-xs text-slate-600">{item.detail}</span>
+                  <span className="mt-1 block text-sm text-slate-600">{item.detail}</span>
                 </label>
               ))}
             </div>

@@ -1,11 +1,7 @@
-import { Metadata } from 'next';
+import { pageMetadata } from '@/lib/siteMetadata';
 import LegalContent from '@/components/legal/LegalContent';
 
-export const metadata: Metadata = {
-  title: 'Termos de Serviço | Guardião Extintores',
-  description: 'Termos de uso deste site e das informações apresentadas pela Guardião Extintores.',
-  alternates: { canonical: '/termos' },
-};
+export const metadata = pageMetadata('/termos');
 
 export default function TermosPage() {
   return (

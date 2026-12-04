@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import SEOSchemas from "@/components/common/SEOSchemas";
+import { SITE_NAME, SITE_URL } from "@/lib/siteMetadata";
 import GoogleAnalytics from "@/components/common/GoogleAnalytics";
 import CookieConsentBanner from "@/components/shared/CookieConsentBanner";
 import ScrollDepthTracker from "@/components/shared/ScrollDepthTracker";
@@ -23,52 +23,8 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Extintores e Recarga de Extintores em Fortaleza-CE | Guardião Extintores",
-  description: "Recarga, inspeção e manutenção de extintores em Fortaleza e todo o Ceará. Mais de 14 anos de experiência, empresa parceira registrada no INMETRO. Peça um orçamento pelo WhatsApp.",
-  keywords: "extintores, extintores no Ceará, extintores Fortaleza, recarga de extintores, recarga de extintores Fortaleza, recarga de extintores Ceará, manutenção de extintores, inspeção de extintores, proteção contra incêndio, sinalização de segurança",
-  authors: [{ name: "Guardião Extintores" }],
-  applicationName: "Guardião Extintores",
-  creator: "Guardião Extintores",
-  publisher: "Guardião Extintores",
-  formatDetection: {
-    telephone: true,
-    email: true,
-    address: true,
-  },
-  metadataBase: new URL("https://guardiaoextintores.com.br"),
-  alternates: {
-    canonical: "/",
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-    },
-  },
-  openGraph: {
-    type: "website",
-    locale: "pt_BR",
-    url: "https://guardiaoextintores.com.br",
-    title: "Extintores e Recarga de Extintores em Fortaleza-CE | Guardião Extintores",
-    description: "Recarga, inspeção e manutenção de extintores em Fortaleza e todo o Ceará. Mais de 14 anos de experiência, empresa parceira registrada no INMETRO.",
-    siteName: "Guardião Extintores",
-    images: [
-      {
-        url: "/img/guardiao-marca.webp",
-        width: 512,
-        height: 512,
-        alt: "Marca da Guardião Extintores",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary",
-    title: "Extintores e Recarga de Extintores em Fortaleza-CE | Guardião Extintores",
-    description: "Recarga, inspeção e manutenção de extintores em Fortaleza e todo o Ceará. Mais de 14 anos de experiência.",
-    images: ["/img/guardiao-marca.webp"],
-  },
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
 };
 
 export default function RootLayout({
@@ -78,9 +34,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR" dir="ltr">
-      <head>
-        <SEOSchemas />
-      </head>
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded focus:bg-white focus:p-4 focus:text-secondary">Pular para o conteúdo</a>
         <GoogleAnalytics />

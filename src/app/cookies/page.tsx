@@ -1,11 +1,7 @@
-import { Metadata } from 'next';
+import { pageMetadata } from '@/lib/siteMetadata';
 import LegalContent from '@/components/legal/LegalContent';
 
-export const metadata: Metadata = {
-  title: 'Política de Cookies | Guardião Extintores',
-  description: 'Como o site da Guardião Extintores utiliza cookies e tecnologias semelhantes.',
-  alternates: { canonical: '/cookies' },
-};
+export const metadata = pageMetadata('/cookies');
 
 export default function CookiesPage() {
   return (

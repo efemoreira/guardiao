@@ -24,8 +24,8 @@ const AvulsosSection: React.FC<AvulsosSectionProps> = ({
   ctaMessage = avulsosSectionStrings.ctaMessage,
 }) => {
   return (
-    <section className="py-12 md:py-16 bg-gray-50">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+    <section className="site-section bg-slate-50">
+      <div className="site-shell">
         <div className="mb-6">
           <h2 className="text-3xl font-bold tracking-tight text-secondary md:text-4xl">{title}</h2>
           <p className="mt-3 text-slate-600">{description}</p>

@@ -4,8 +4,8 @@ import { generateWhatsAppLink } from '@/lib/utils/utils';
 
 export default function ServicePreview() {
   return (
-    <section className="bg-white py-10 md:py-14">
-      <div className="mx-auto grid max-w-6xl items-center gap-7 px-4 md:grid-cols-2">
+    <section className="site-section bg-white">
+      <div className="site-shell grid items-center gap-7 md:grid-cols-2">
         <div>
           <p className="text-sm font-bold uppercase tracking-wider text-red-700">Da visita ao próximo vencimento</p>
           <h2 className="mt-3 text-3xl font-bold text-secondary">Cada extintor tem um lugar e um histórico.</h2>

@@ -1,67 +1,30 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import Link from 'next/link';
-import { Icon } from '../../utils/IconUtil';
-import { finalCtaSectionStrings } from '../../lib/defaultStrings/finalCtaSectionStrings';
-import { trackWhatsAppClick } from '../../lib/analytics';
-import { generateWhatsAppLink } from '../../lib/utils/utils';
+import { Icon } from '@/utils/IconUtil';
+import { CONTACT } from '@/lib/catalog';
+import { finalCtaSectionStrings } from '@/lib/defaultStrings/finalCtaSectionStrings';
+import { trackWhatsAppClick } from '@/lib/analytics';
+import { generateWhatsAppLink } from '@/lib/utils/utils';
 
-interface FinalCtaSectionProps {
-  title?: string;
-  description?: string;
-  buttonText?: string;
-  phoneNumber?: string;
-  message?: string;
-}
-
-const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({
-  title = finalCtaSectionStrings.title,
-  description = finalCtaSectionStrings.description,
-  buttonText = finalCtaSectionStrings.buttonText,
-  phoneNumber = finalCtaSectionStrings.phoneNumber,
-  message = finalCtaSectionStrings.message,
-}) => {
+export default function FinalCtaSection() {
   return (
-    <section className="py-12 md:py-16 bg-primary text-white text-center">
-      <div className="container mx-auto px-4 max-w-2xl">
-        <motion.h2
-          className="text-2xl md:text-3xl lg:text-4xl font-bold mb-4"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          {title}
-        </motion.h2>
-        <motion.p
-          className="mb-8 text-white/90"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-        >
-          {description}
-        </motion.p>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
-          <Link
-            href={generateWhatsAppLink(phoneNumber, message)}
+    <section className="site-section bg-slate-50" aria-labelledby="agendar-titulo">
+      <div className="site-shell">
+        <div className="grid items-center gap-5 rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 md:grid-cols-[1fr_auto]">
+          <div>
+            <h2 id="agendar-titulo" className="text-2xl font-bold tracking-tight text-secondary md:text-3xl">Agende a inspeção dos extintores</h2>
+            <p className="mt-2 text-slate-600">Informe a cidade e o bairro para confirmar a agenda e as condições da inspeção gratuita.</p>
+          </div>
+          <a
+            href={generateWhatsAppLink(CONTACT.whatsapp, finalCtaSectionStrings.message)}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackWhatsAppClick('landing_final_cta')}
-            className="inline-flex items-center gap-2 bg-white text-primary py-3 px-8 font-bold hover:opacity-90 transition duration-300"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-green-700 px-5 py-2 text-center font-bold text-white hover:bg-green-800"
           >
-            <Icon icon="FaWhatsapp" className="text-xl" />
-            {buttonText}
-          </Link>
-        </motion.div>
+            <Icon icon="FaWhatsapp" className="shrink-0 text-xl" />
+            Agendar no WhatsApp
+          </a>
+        </div>
       </div>
     </section>
   );
-};
-
-export default FinalCtaSection;
+}

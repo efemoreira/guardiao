@@ -23,7 +23,7 @@ const AnuncioContent: React.FC = () => {
       <SectionView name="anuncio_avulsos" id="servicos"><AvulsosSection /></SectionView>
       <SectionView name="anuncio_trust" id="quem-somos"><TrustSection /></SectionView>
       <SectionView name="anuncio_faq" id="faq"><FAQSection /></SectionView>
-      <details className="mx-auto max-w-6xl border-t border-slate-200 px-4 py-5">
+      <details className="site-shell border-t border-slate-200 py-5">
         <summary className="cursor-pointer font-semibold text-secondary">Também precisa acompanhar o consumo de água do imóvel?</summary>
         <WaterModuleSection />
       </details>

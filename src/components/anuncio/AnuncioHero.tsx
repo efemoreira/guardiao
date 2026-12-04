@@ -12,11 +12,11 @@ export default function LandingHero({ campaign = false }: { campaign?: boolean }
     : 'Olá! Vim pelo site da Guardião e gostaria de pedir um orçamento de extintores.';
   return (
     <section className="bg-secondary text-white">
-      <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-9 sm:px-6 md:grid-cols-[1.1fr_1fr] md:gap-12 md:py-16">
+      <div className="site-shell grid items-center gap-8 py-9 md:grid-cols-[1.1fr_1fr] md:gap-12 md:py-16">
         <div>
           <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-red-300">{landingHeroStrings.subtitle}</p>
           <h1 className="text-balance text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
-            {campaign ? 'Inspeção gratuita de extintores em Fortaleza' : 'Extintores em dia, do orçamento à manutenção'}
+            {campaign ? 'Inspeção gratuita de extintores em Fortaleza' : 'Venda e recarga de extintores em Fortaleza'}
           </h1>
           <p className="mt-5 max-w-lg text-lg leading-relaxed text-slate-200">
             {campaign
@@ -43,7 +43,7 @@ export default function LandingHero({ campaign = false }: { campaign?: boolean }
           {campaign && <p className="mt-4 text-sm text-slate-300">A gratuidade depende da confirmação do local e da agenda.</p>}
         </div>
         <figure className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-slate-800 md:aspect-[5/4]">
-          <Image src="/img/servicos/inspecao-ilustrativa.webp" alt="Técnico com prancheta observa um extintor na parede de um condomínio" fill priority sizes="(min-width: 1152px) 500px, (min-width: 768px) 45vw, 100vw" className="object-cover object-center" />
+          <Image src={campaign ? '/img/servicos/inspecao-campanha.webp' : '/img/servicos/inspecao-ilustrativa.webp'} alt={campaign ? 'Técnica confere o manômetro de um extintor no hall de um prédio' : 'Técnico com prancheta observa um extintor na parede de um condomínio'} fill priority sizes="(min-width: 1152px) 500px, (min-width: 768px) 45vw, 100vw" className="object-cover object-center" />
           <figcaption className="absolute bottom-3 right-3 rounded bg-secondary px-2 py-1 text-xs text-white">Imagem ilustrativa</figcaption>
         </figure>
       </div>

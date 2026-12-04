@@ -1,72 +1,26 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Icon } from '../../utils/IconUtil';
-import { faqSectionStrings, FaqItem } from '../../lib/defaultStrings/faqSectionStrings';
+import { faqSectionStrings } from '@/lib/defaultStrings/faqSectionStrings';
+import { Icon } from '@/utils/IconUtil';
 
-interface FAQSectionProps {
-  title?: string;
-  subtitle?: string;
-  items?: FaqItem[];
-}
-
-const FAQSection: React.FC<FAQSectionProps> = ({
-  title = faqSectionStrings.title,
-  subtitle = faqSectionStrings.subtitle,
-  items = faqSectionStrings.items,
-}) => {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-
+export default function FAQSection() {
   return (
-    <section className="py-16 w-full bg-gray-50">
-      <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-4xl">
-        <motion.div
-          className="text-center mb-12"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <h6 className="text-cyan-700 uppercase font-bold mb-2">{subtitle}</h6>
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900">{title}</h2>
-        </motion.div>
-
-        <div className="space-y-4">
-          {items.map((item, index) => {
-            const isOpen = openIndex === index;
-            return (
-              <motion.div
-                key={index}
-                className="bg-white border border-gray-200 rounded-lg overflow-hidden"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.05 }}
-              >
-                <button
-                  onClick={() => setOpenIndex(isOpen ? null : index)}
-                  className="w-full flex items-center justify-between text-left px-5 py-4 md:px-6 md:py-5"
-                  aria-expanded={isOpen}
-                >
-                  <h3 className="text-base md:text-lg font-semibold text-gray-900 pr-4">
-                    {item.question}
-                  </h3>
-                  <Icon
-                    icon={isOpen ? 'FaMinus' : 'FaPlus'}
-                    className="text-primary flex-shrink-0"
-                  />
-                </button>
-                {isOpen && (
-                  <div className="px-5 pb-5 md:px-6 md:pb-6 text-gray-700 text-sm md:text-base leading-relaxed">
-                    {item.answer}
-                  </div>
-                )}
-              </motion.div>
-            );
-          })}
+    <section className="site-section border-t border-slate-200 bg-white" aria-labelledby="faq-titulo">
+      <div className="site-shell grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-12">
+        <h2 id="faq-titulo" className="text-balance text-3xl font-bold tracking-tight text-secondary md:text-4xl">
+          {faqSectionStrings.title}
+        </h2>
+        <div className="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-slate-50">
+          {faqSectionStrings.items.map(item => (
+            <details key={item.question} name="perguntas-extintores" className="group">
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-4 py-4 font-semibold text-secondary hover:text-red-800 sm:px-5 [&::-webkit-details-marker]:hidden">
+                {item.question}
+                <Icon icon="FaPlus" className="shrink-0 text-sm text-primary group-open:hidden" />
+                <Icon icon="FaMinus" className="hidden shrink-0 text-sm text-primary group-open:block" />
+              </summary>
+              <p className="px-4 pb-5 leading-relaxed text-slate-700 sm:px-5">{item.answer}</p>
+            </details>
+          ))}
         </div>
       </div>
     </section>
   );
-};
-
-export default FAQSection;
+}

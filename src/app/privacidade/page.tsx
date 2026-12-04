@@ -1,11 +1,7 @@
-import { Metadata } from 'next';
+import { pageMetadata } from '@/lib/siteMetadata';
 import LegalContent from '@/components/legal/LegalContent';
 
-export const metadata: Metadata = {
-  title: 'Política de Privacidade | Guardião Extintores',
-  description: 'Como a Guardião Extintores coleta, usa e protege os dados pessoais dos seus clientes, em conformidade com a LGPD.',
-  alternates: { canonical: '/privacidade' },
-};
+export const metadata = pageMetadata('/privacidade');
 
 export default function PrivacidadePage() {
   return (

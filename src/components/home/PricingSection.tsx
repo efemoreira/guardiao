@@ -12,8 +12,8 @@ const planSummaries = {
 
 export default function PricingSection() {
   return (
-    <section className="bg-slate-50 py-12 md:py-16" aria-labelledby="planos-titulo">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+    <section className="site-section bg-slate-50" aria-labelledby="planos-titulo">
+      <div className="site-shell">
         <div className="mb-7">
           <h2 id="planos-titulo" className="text-3xl font-bold tracking-tight text-secondary md:text-4xl">Compare os planos de extintores</h2>
           <p className="mt-3 max-w-2xl text-slate-600">O Vigia tem valor fixo por cliente. Essencial e Completo são cobrados pela quantidade de extintores.</p>

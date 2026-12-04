@@ -24,8 +24,8 @@ const passos = [
 
 export default function ComoFuncionaSection({ campaign = false }: { campaign?: boolean }) {
   return (
-    <section className="bg-white py-12 md:py-16" aria-labelledby="atendimento-titulo">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+    <section className="site-section bg-white" aria-labelledby="atendimento-titulo">
+      <div className="site-shell">
         <h2 id="atendimento-titulo" className="mb-7 text-3xl font-bold tracking-tight text-secondary md:text-4xl">Como funciona o atendimento</h2>
         <ol className="grid gap-4 md:grid-cols-3">
           {passos.map(passo => (

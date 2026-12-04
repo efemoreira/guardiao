@@ -28,7 +28,7 @@ const services = [
     title: 'Inspecionar extintores',
     description: 'Para saber quais equipamentos precisam de recarga, troca ou outro serviço.',
     tip: 'Informe a cidade e o bairro para consultar a agenda.',
-    image: '/img/servicos/inspecao-ilustrativa.webp',
+    image: '/img/servicos/inspecao-cartao.webp',
     key: 'inspecao',
     action: 'Solicitar inspeção',
     message: 'Gostaria de consultar a disponibilidade de inspeção para meus extintores.',
@@ -37,8 +37,8 @@ const services = [
 
 export default function ServiceCards() {
   return (
-    <section id="servicos" className="bg-slate-50 py-12 md:py-16" aria-labelledby="servicos-titulo">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+    <section id="servicos" className="site-section bg-slate-50" aria-labelledby="servicos-titulo">
+      <div className="site-shell">
         <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2 id="servicos-titulo" className="text-3xl font-bold tracking-tight text-secondary md:text-4xl">Como podemos ajudar?</h2>

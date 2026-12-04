@@ -23,7 +23,7 @@ const AnuncioLayout: React.FC<AnuncioLayoutProps> = ({ children, campaign = fals
   return (
     <>
       <header className="border-b border-white/10 bg-secondary py-3">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+        <div className="site-shell flex items-center justify-between gap-3">
           <Link href="/" className="flex items-center gap-3 text-lg font-bold text-white sm:text-xl">
             <BrandMark className="size-11 shrink-0 rounded-md" />
             <span>Guardião <span className="text-red-300">Extintores</span></span>
@@ -44,9 +44,13 @@ const AnuncioLayout: React.FC<AnuncioLayoutProps> = ({ children, campaign = fals
       <main id="conteudo">{children}</main>
       <Footer />
       {/* Espaço no mobile para a barra sticky não cobrir o final do conteúdo */}
-      {campaign && <div className="h-20 md:hidden" aria-hidden="true" />}
-      <WhatsAppFloatingButton desktopOnly={campaign} />
-      {campaign && <MobileStickyCta />}
+      {campaign && <div className="h-[calc(5rem+env(safe-area-inset-bottom))] md:hidden" aria-hidden="true" />}
+      {campaign && (
+        <>
+          <WhatsAppFloatingButton desktopOnly />
+          <MobileStickyCta />
+        </>
+      )}
     </>
   );
 };

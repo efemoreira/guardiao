@@ -1,3 +1,5 @@
+'use client';
+
 import LandingHero from '../anuncio/AnuncioHero';
 import ComoFuncionaSection from '../anuncio/ComoFuncionaSection';
 import TrustSection from '../anuncio/TrustSection';
@@ -13,8 +15,8 @@ export default function HomePage() {
     <ServiceCards />
     <div id="how-it-works"><ComoFuncionaSection /></div>
     <div id="services"><AvulsosSection /></div>
-    <div id="features"><ServicePreview /></div>
     <div id="pricing"><div id="planos"><PricingSection /></div></div>
+    <div id="features"><ServicePreview /></div>
     <div id="about"><TrustSection /></div>
     <div id="faq"><FAQSection /></div>
   </>;
