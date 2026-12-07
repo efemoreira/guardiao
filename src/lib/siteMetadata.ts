@@ -30,6 +30,21 @@ export const sitePages = {
     title: 'Orçamento de extintores em Fortaleza',
     description: 'Peça orçamento de compra, recarga, inspeção ou plano de manutenção de extintores em Fortaleza. Envie seu pedido pelo WhatsApp.',
   },
+  '/recarga-de-extintores-fortaleza': {
+    title: 'Recarga de extintores em Fortaleza: preços',
+    description: 'Recarga de extintor ABC, BC, CO2 e água em Fortaleza a partir de R$ 70, com selo INMETRO, nota e laudo. Retirada no local. Peça pelo WhatsApp.',
+    image: inspectionImage,
+  },
+  '/inspecao-e-manutencao-de-extintores': {
+    title: 'Inspeção e manutenção de extintores em Fortaleza',
+    description: 'Inspeção gratuita de extintores com laudo em Fortaleza: validade, pressão, lacre e sinalização. Recarga, placas e planos de manutenção.',
+    image: inspectionImage,
+  },
+  '/certificado-de-conformidade-cbmce': {
+    title: 'Extintores para o Certificado de Conformidade do CBMCE',
+    description: 'Prepare os extintores para a vistoria do Corpo de Bombeiros do Ceará: recarga, placas, demarcação de solo e assessoria de Certificado de Conformidade.',
+    image: inspectionImage,
+  },
   '/privacidade': {
     title: 'Política de Privacidade',
     description: 'Saiba como a Guardião Extintores usa e protege dados pessoais no site e no atendimento.',

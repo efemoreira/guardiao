@@ -1,0 +1,143 @@
+import { formatBRL, PLAN_ELIGIBILITY, services } from './catalog';
+
+// Páginas de serviço indexáveis (SEO). Preços vêm do catálogo vigente; não inventar números aqui.
+export type ServicePageKey =
+  | '/recarga-de-extintores-fortaleza'
+  | '/inspecao-e-manutencao-de-extintores'
+  | '/certificado-de-conformidade-cbmce';
+
+export interface ServicePageContent {
+  h1: string;
+  intro: string;
+  serviceName: string;
+  serviceDescription: string;
+  whatsappMessage: string;
+  ctaText: string;
+  trackingLocation: string;
+  priceTitle?: string;
+  prices?: { name: string; price: string }[];
+  priceNote?: string;
+  sections: { title: string; paragraphs?: string[]; items?: string[] }[];
+  faq: { q: string; a: string }[];
+}
+
+const price = (id: number) => {
+  const s = services.find(item => item.id === id);
+  if (!s) throw new Error(`Serviço ${id} não existe no catálogo`);
+  return { name: s.name, price: s.price === 0 ? 'Grátis' : formatBRL(s.price) };
+};
+
+export const servicePages: Record<ServicePageKey, ServicePageContent> = {
+  '/recarga-de-extintores-fortaleza': {
+    h1: 'Recarga de extintores em Fortaleza',
+    intro: 'Recarga de extintores ABC, BC, CO2 e água para empresas, condomínios e residências em Fortaleza e região metropolitana. A recarga é feita por empresa parceira registrada no INMETRO e você recebe o comprovante com selo, nota e laudo.',
+    serviceName: 'Recarga de extintores',
+    serviceDescription: 'Recarga de extintores ABC, BC, CO2 e água em Fortaleza e região metropolitana, executada por empresa parceira registrada no INMETRO.',
+    whatsappMessage: 'Olá! Quero orçamento de recarga de extintores em Fortaleza.',
+    ctaText: 'Pedir recarga pelo WhatsApp',
+    trackingLocation: 'seo_recarga',
+    priceTitle: 'Preços de recarga',
+    prices: [1, 2, 3, 4, 5, 6, 7, 8].map(price),
+    priceNote: 'Valores por extintor. Outras capacidades e Classe K têm orçamento específico.',
+    sections: [
+      {
+        title: 'Como funciona a recarga',
+        items: [
+          'Você chama no WhatsApp e informa a quantidade e o tipo dos extintores (ABC, BC, CO2 ou água).',
+          'Combinamos a retirada e a devolução dos equipamentos no seu endereço.',
+          'A recarga é feita por empresa parceira registrada no INMETRO.',
+          'O extintor volta com selo, nota e laudo, pronto para fiscalização.',
+        ],
+      },
+      {
+        title: 'Quando recarregar o extintor',
+        paragraphs: [
+          'O extintor precisa de recarga quando a validade da carga indicada na etiqueta vence, quando o ponteiro do manômetro sai da faixa verde, depois de qualquer uso (mesmo parcial) ou quando o lacre está rompido.',
+          'Se não souber em que situação estão seus extintores, peça a inspeção gratuita: avaliamos os equipamentos e entregamos um laudo dizendo o que precisa de recarga.',
+        ],
+      },
+      {
+        title: 'Recarga inclusa nos planos',
+        paragraphs: [
+          `Nos planos Essencial e Completo, 1 recarga por ano já está inclusa, junto com 2 inspeções e o controle de vencimentos. ${PLAN_ELIGIBILITY}`,
+        ],
+      },
+    ],
+    faq: [
+      { q: 'Quanto custa a recarga de extintor em Fortaleza?', a: `A recarga do extintor ABC de 4 kg custa ${formatBRL(100)} e a do ABC de 6 kg custa ${formatBRL(120)}. BC sai a partir de ${formatBRL(70)}, CO2 a partir de ${formatBRL(130)} e água 10 L por ${formatBRL(85)}.` },
+      { q: 'A recarga tem certificação?', a: 'Sim. A recarga é feita por empresa parceira registrada no INMETRO e o extintor volta com selo, nota e laudo.' },
+      { q: 'Vocês atendem fora de Fortaleza?', a: 'Atendemos Fortaleza e a região metropolitana, como Caucaia, Maracanaú, Eusébio, Aquiraz e Pacatuba. Consulte pelo WhatsApp.' },
+      { q: 'Preciso saber o tipo do extintor antes de pedir?', a: 'Não. Pode mandar uma foto da etiqueta pelo WhatsApp ou pedir a inspeção gratuita para identificarmos tipo, capacidade e validade.' },
+    ],
+  },
+  '/inspecao-e-manutencao-de-extintores': {
+    h1: 'Inspeção e manutenção de extintores em Fortaleza',
+    intro: 'Inspeção gratuita com laudo para saber quais extintores estão vencidos, descarregados ou com peças danificadas. Depois, você decide o que fazer: recarga, troca de itens ou um plano de manutenção com controle de vencimentos.',
+    serviceName: 'Inspeção e manutenção de extintores',
+    serviceDescription: 'Inspeção de extintores com laudo e manutenção (recarga, troca de placa, lacre, suporte e mangote) em Fortaleza e região metropolitana.',
+    whatsappMessage: 'Olá! Quero agendar a inspeção gratuita dos meus extintores.',
+    ctaText: 'Agendar inspeção gratuita',
+    trackingLocation: 'seo_inspecao',
+    priceTitle: 'Serviços e preços',
+    prices: [8, 9, 10].map(price),
+    priceNote: 'A inspeção gratuita está sujeita à disponibilidade de agenda. Confirme pelo WhatsApp.',
+    sections: [
+      {
+        title: 'O que verificamos na inspeção',
+        items: [
+          'Validade da carga e do equipamento na etiqueta',
+          'Pressão no manômetro',
+          'Lacre, pino de segurança, mangueira e mangote',
+          'Suporte, altura de instalação e placa de sinalização',
+          'Acesso livre ao extintor e demarcação de solo',
+        ],
+      },
+      {
+        title: 'Manutenção depois da inspeção',
+        paragraphs: [
+          'O laudo lista o que precisa ser feito em cada extintor. Você pode contratar só o que precisa, como recarga ou placa de sinalização, ou escolher um plano com inspeção semestral, recarga anual inclusa e lembretes de vencimento.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'A inspeção é mesmo gratuita?', a: 'Sim. A inspeção técnica com laudo não tem custo e não obriga a contratar nada. Ela depende da disponibilidade de agenda.' },
+      { q: 'De quanto em quanto tempo o extintor deve ser inspecionado?', a: 'O ideal é verificar os extintores periodicamente e sempre antes do vencimento da carga. Nos planos Essencial e Completo fazemos 2 inspeções por ano.' },
+      { q: 'O que acontece se o extintor estiver vencido?', a: 'Ele precisa de recarga antes de voltar ao uso. Extintor vencido pode gerar problema em vistoria do Corpo de Bombeiros.' },
+    ],
+  },
+  '/certificado-de-conformidade-cbmce': {
+    h1: 'Extintores para o Certificado de Conformidade do CBMCE',
+    intro: 'Vai passar pela vistoria do Corpo de Bombeiros do Ceará (CBMCE)? Deixamos os extintores, a sinalização e a demarcação de solo em ordem e oferecemos assessoria para o Certificado de Conformidade.',
+    serviceName: 'Assessoria de Certificado de Conformidade (CBMCE)',
+    serviceDescription: 'Adequação de extintores, sinalização e demarcação de solo e assessoria para o Certificado de Conformidade do Corpo de Bombeiros Militar do Ceará.',
+    whatsappMessage: 'Olá! Preciso deixar os extintores em ordem para o Certificado de Conformidade do CBMCE.',
+    ctaText: 'Falar sobre o CBMCE no WhatsApp',
+    trackingLocation: 'seo_cbmce',
+    priceTitle: 'Serviços para a vistoria',
+    prices: [11, 8, 9, 10, 1].map(price),
+    priceNote: 'A assessoria não substitui o projeto de combate a incêndio quando ele é exigido. Consulte o seu caso.',
+    sections: [
+      {
+        title: 'O que costuma reprovar na vistoria',
+        items: [
+          'Extintor com carga vencida ou sem pressão',
+          'Lacre rompido ou etiqueta ilegível',
+          'Falta de placa de sinalização sobre o extintor',
+          'Falta de demarcação de solo ou acesso obstruído',
+          'Quantidade ou tipo de extintor diferente do exigido para o local',
+        ],
+      },
+      {
+        title: 'Como ajudamos',
+        paragraphs: [
+          'Começamos com a inspeção gratuita para listar o que falta. Depois fazemos a recarga, instalamos placas e demarcação e orientamos sobre a documentação do Certificado de Conformidade. No plano Completo, o guia de regularização junto ao CBMCE já está incluso.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'O que é o Certificado de Conformidade do CBMCE?', a: 'É o documento emitido pelo Corpo de Bombeiros Militar do Ceará que atesta que o imóvel atende às exigências de segurança contra incêndio.' },
+      { q: 'Quanto custa a assessoria?', a: `A assessoria de Certificado de Conformidade custa ${formatBRL(390)}. Recarga, placas e demarcação são cobradas à parte, conforme a necessidade.` },
+      { q: 'Vocês atendem condomínios e empresas?', a: 'Sim. Atendemos condomínios, empresas, comércios e residências em Fortaleza e região metropolitana.' },
+    ],
+  },
+};

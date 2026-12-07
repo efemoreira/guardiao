@@ -5,13 +5,14 @@ import { trackWhatsAppClick } from '@/lib/analytics';
 import { generateWhatsAppLink } from '@/lib/utils/utils';
 import { Icon } from '@/utils/IconUtil';
 
-const services = [
+const services: { title: string; description: string; tip: string; image: string; key: string; page?: string; action: string; message: string }[] = [
   {
     title: 'Recarregar extintores',
     description: 'Para equipamentos usados ou com manutenção vencida. A equipe confirma se a recarga é indicada.',
     tip: 'Se puder, envie uma foto da etiqueta.',
     image: '/img/servicos/recarga-ilustrativa.webp',
     key: 'recarga',
+    page: '/recarga-de-extintores-fortaleza',
     action: 'Cotar recarga',
     message: 'Gostaria de um orçamento de recarga para meus extintores.',
   },
@@ -30,6 +31,7 @@ const services = [
     tip: 'Informe a cidade e o bairro para consultar a agenda.',
     image: '/img/servicos/inspecao-cartao.webp',
     key: 'inspecao',
+    page: '/inspecao-e-manutencao-de-extintores',
     action: 'Solicitar inspeção',
     message: 'Gostaria de consultar a disponibilidade de inspeção para meus extintores.',
   },
@@ -52,7 +54,9 @@ export default function ServiceCards() {
                 <Image src={service.image} alt="" fill sizes="(min-width: 1152px) 355px, (min-width: 768px) 33vw, 100vw" className="object-cover object-[center_35%]" />
               </div>
               <div className="flex min-w-0 flex-1 flex-col px-5 pt-5 pb-3">
-                <h3 className="text-xl font-bold text-secondary">{service.title}</h3>
+                <h3 className="text-xl font-bold text-secondary">
+                  {service.page ? <Link href={service.page} className="hover:text-red-800 hover:underline">{service.title}</Link> : service.title}
+                </h3>
                 <p className="mb-4 mt-2 text-slate-600">{service.description}</p>
                 <p className="mb-4 mt-auto border-t border-slate-200 pt-3 text-sm text-slate-600">{service.tip}</p>
                 <div className="grid gap-1 md:flex md:flex-wrap md:items-center md:gap-x-4 lg:grid">
