@@ -18,8 +18,8 @@ export const sitePages = {
     image: inspectionImage,
   },
   '/anuncio': {
-    title: 'Inspeção gratuita de extintores em Fortaleza',
-    description: 'Saiba quais extintores precisam de manutenção. Consulte pelo WhatsApp a disponibilidade da inspeção gratuita em Fortaleza e região metropolitana.',
+    title: 'Compra e recarga de extintores em Fortaleza',
+    description: 'Veja preços de recarga e peça orçamento de extintores novos pelo WhatsApp em Fortaleza e região metropolitana.',
     image: {
       ...inspectionImage,
       url: '/img/servicos/inspecao-campanha.webp',

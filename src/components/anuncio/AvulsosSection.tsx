@@ -31,7 +31,7 @@ const AvulsosSection: React.FC<AvulsosSectionProps> = ({
           <p className="mt-3 text-slate-600">{description}</p>
         </div>
 
-        <details className="rounded-xl border border-slate-200 bg-white">
+        <details open className="rounded-xl border border-slate-200 bg-white">
           <summary className="cursor-pointer px-4 py-4 font-semibold text-secondary">Ver preços de recarga e outros serviços</summary>
           <table className="w-full text-left text-sm sm:text-base">
             <thead className="border-y border-slate-200 bg-slate-50 text-secondary">

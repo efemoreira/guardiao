@@ -15,5 +15,5 @@ export const landingHeroStrings: LandingHeroStrings = {
   description: "Inspeção gratuita com laudo do que está vencido. Depois, você escolhe: recarga, extintores novos ou um plano de acompanhamento.",
   buttonText: "Quero inspeção gratuita",
   phoneNumber: "(85) 98804-0691",
-  message: "Oi! Vi o anúncio e quero agendar a inspeção gratuita.",
+  message: "Olá! Vi o anúncio da Guardião e gostaria de um orçamento.",
 };

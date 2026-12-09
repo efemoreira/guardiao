@@ -18,9 +18,9 @@ const AnuncioContent: React.FC = () => {
       <SectionView name="anuncio_hero" id="inspecao">
         <LandingHero campaign />
       </SectionView>
+      <SectionView name="anuncio_avulsos" id="servicos"><AvulsosSection /></SectionView>
       <SectionView name="anuncio_como_funciona" id="how-it-works"><ComoFuncionaSection campaign /></SectionView>
       <SectionView name="anuncio_pricing" id="planos"><PricingSection /></SectionView>
-      <SectionView name="anuncio_avulsos" id="servicos"><AvulsosSection /></SectionView>
       <SectionView name="anuncio_trust" id="quem-somos"><TrustSection /></SectionView>
       <SectionView name="anuncio_faq" id="faq"><FAQSection /></SectionView>
       <details className="site-shell border-t border-slate-200 py-5">
