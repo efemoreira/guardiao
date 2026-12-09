@@ -26,7 +26,7 @@ export const businessGraph = {
       address: { "@type": "PostalAddress", addressLocality: "Fortaleza", addressRegion: "CE", addressCountry: "BR" },
       contactPoint: [{
         "@type": "ContactPoint",
-        contactType: "customer service",
+        contactType: "sales",
         telephone: `+${CONTACT.whatsapp}`,
         email: CONTACT.email,
         availableLanguage: "pt-BR",

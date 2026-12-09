@@ -1,7 +1,9 @@
 // Oferta vigente: preços e benefícios do site confirmados em 23/10/2026.
+// Canal oficial de vendas e solicitação de serviços (WhatsApp e ligação).
+// Não publicar o número pessoal do responsável: o site, o schema e a ficha do Google usam só este.
 export const CONTACT = {
-  whatsapp: '5585988040691', phone: '+5585986999181',
-  phoneDisplay: '(85) 98699-9181', email: 'contato@guardiaoextintores.com.br',
+  whatsapp: '5585988040691', phone: '+5585988040691',
+  phoneDisplay: '(85) 98804-0691', email: 'contato@guardiaoextintores.com.br',
 };
 export type PlanKey = 'vigia' | 'essencial' | 'completo';
 export interface CommercialPlan {
