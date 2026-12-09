@@ -12,13 +12,26 @@ export const businessGraph = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
+      // Negócio de atendimento local sem loja aberta ao público: sem endereço de rua, só área atendida.
+      "@type": ["LocalBusiness", "Organization"],
       "@id": organizationId,
       name: SITE_NAME,
+      legalName: "Faço por Você - Serviços",
       url: SITE_URL,
       logo: new URL(SITE_LOGO, SITE_URL).href,
+      image: new URL('/img/servicos/inspecao-ilustrativa.webp', SITE_URL).href,
+      description: sitePages['/'].description,
       telephone: `+${CONTACT.whatsapp}`,
       email: CONTACT.email,
+      address: { "@type": "PostalAddress", addressLocality: "Fortaleza", addressRegion: "CE", addressCountry: "BR" },
+      contactPoint: [{
+        "@type": "ContactPoint",
+        contactType: "customer service",
+        telephone: `+${CONTACT.whatsapp}`,
+        email: CONTACT.email,
+        availableLanguage: "pt-BR",
+        areaServed: "BR-CE",
+      }],
       areaServed: serviceArea,
     },
     {
@@ -40,13 +53,13 @@ export const businessGraph = {
       about: { "@id": organizationId },
     },
     ...[
-      { name: "Recarga de extintores", description: "Recarga executada por empresa parceira registrada no INMETRO." },
-      { name: "Venda de extintores", description: "Orientação para escolher o tipo e a capacidade do extintor." },
-      { name: "Inspeção de extintores", description: "Avaliação de equipamentos e orientação sobre manutenção." },
-    ].map(service => ({
+      { name: "Recarga de extintores", path: "/recarga-de-extintores-fortaleza", description: "Recarga executada por empresa parceira registrada no INMETRO." },
+      { name: "Venda de extintores", path: "/venda-de-extintores-fortaleza", description: "Orientação para escolher o tipo e a capacidade do extintor." },
+      { name: "Inspeção de extintores", path: "/inspecao-e-manutencao-de-extintores", description: "Avaliação de equipamentos e orientação sobre manutenção." },
+    ].map(({ path, ...service }) => ({
       "@type": "Service",
       ...service,
-      url: `${SITE_URL}/#servicos`,
+      url: `${SITE_URL}${path}`,
       provider: { "@id": organizationId },
       areaServed: serviceArea,
     })),
@@ -82,7 +95,7 @@ export const getPlansSchema = (planos: Plano[]) => {
       "billingDuration": plano.porExtintor ? "P1M" : "P1Y",
       "referenceQuantity": { "@type": "QuantitativeValue", "value": 1, "unitText": plano.porExtintor ? "extintor" : "cliente" }
     },
-    "url": `${SITE_URL}/#pricing`,
+    "url": `${SITE_URL}/#planos`,
     "eligibleRegion": serviceArea,
     "seller": { "@id": organizationId }
   }));

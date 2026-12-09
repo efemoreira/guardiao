@@ -4,7 +4,8 @@ import { formatBRL, PLAN_ELIGIBILITY, services } from './catalog';
 export type ServicePageKey =
   | '/recarga-de-extintores-fortaleza'
   | '/inspecao-e-manutencao-de-extintores'
-  | '/certificado-de-conformidade-cbmce';
+  | '/certificado-de-conformidade-cbmce'
+  | '/venda-de-extintores-fortaleza';
 
 export interface ServicePageContent {
   h1: string;
@@ -138,6 +139,48 @@ export const servicePages: Record<ServicePageKey, ServicePageContent> = {
       { q: 'O que é o Certificado de Conformidade do CBMCE?', a: 'É o documento emitido pelo Corpo de Bombeiros Militar do Ceará que atesta que o imóvel atende às exigências de segurança contra incêndio.' },
       { q: 'Quanto custa a assessoria?', a: `A assessoria de Certificado de Conformidade custa ${formatBRL(390)}. Recarga, placas e demarcação são cobradas à parte, conforme a necessidade.` },
       { q: 'Vocês atendem condomínios e empresas?', a: 'Sim. Atendemos condomínios, empresas, comércios e residências em Fortaleza e região metropolitana.' },
+    ],
+  },
+  '/venda-de-extintores-fortaleza': {
+    h1: 'Venda de extintores em Fortaleza',
+    intro: 'Compre extintores novos para empresa, condomínio, comércio ou residência em Fortaleza e região metropolitana. Você diz o tipo de imóvel e a quantidade, e a equipe orienta sobre o tipo e a capacidade certos antes do orçamento.',
+    serviceName: 'Venda de extintores',
+    serviceDescription: 'Venda de extintores novos (ABC, BC, CO2 e água) com orientação sobre tipo e capacidade em Fortaleza e região metropolitana.',
+    whatsappMessage: 'Olá! Quero um orçamento para comprar extintores novos em Fortaleza.',
+    ctaText: 'Pedir orçamento pelo WhatsApp',
+    trackingLocation: 'seo_venda',
+    sections: [
+      {
+        title: 'Qual extintor escolher',
+        items: [
+          'ABC (pó químico): serve para madeira, papel e tecido (classe A), líquidos inflamáveis (classe B) e equipamentos elétricos energizados (classe C). É o mais usado em comércios, escritórios e condomínios.',
+          'BC (pó químico): atende líquidos inflamáveis e equipamentos elétricos. Não é indicado para fogo em madeira ou papel.',
+          'CO2 (gás carbônico): não deixa resíduo e é indicado para equipamentos elétricos e eletrônicos, como salas de servidores e quadros de energia.',
+          'Água: atende apenas classe A (madeira, papel, tecido). Não use em líquidos inflamáveis nem em equipamentos elétricos ligados.',
+        ],
+      },
+      {
+        title: 'Quantos extintores e de qual capacidade',
+        paragraphs: [
+          'A quantidade, o tipo e a capacidade dependem da ocupação do imóvel, da área e do risco do local, e as exigências são definidas pelas normas e pelo Corpo de Bombeiros. Por isso, o orçamento começa por uma conversa rápida: tipo de imóvel, metragem aproximada e quantos equipamentos você já tem.',
+          'Se já tiver extintores, vale pedir a inspeção gratuita antes de comprar: alguns só precisam de recarga, o que costuma custar menos que um equipamento novo.',
+        ],
+      },
+      {
+        title: 'Antes de comprar, confira',
+        items: [
+          'Selo de conformidade do INMETRO no corpo do extintor',
+          'Tipo e capacidade compatíveis com o risco do local',
+          'Manômetro na faixa verde e lacre intacto',
+          'Placa de sinalização e suporte na altura correta (a Guardião também instala placas e faz a demarcação de solo)',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'Quanto custa um extintor novo?', a: 'O valor depende do tipo (ABC, BC, CO2 ou água), da capacidade e da quantidade. Mande essas informações pelo WhatsApp e a equipe passa o orçamento.' },
+      { q: 'Qual extintor é o mais indicado para empresa ou comércio?', a: 'Em geral, o ABC atende bem a maioria dos ambientes. Locais com muitos equipamentos eletrônicos podem pedir CO2, e cozinhas industriais têm exigências próprias (classe K). A equipe confirma o melhor para o seu caso.' },
+      { q: 'Preciso saber a quantidade antes de pedir?', a: 'Não. Informe o tipo de imóvel e uma metragem aproximada, ou peça a inspeção gratuita para avaliar o local.' },
+      { q: 'Vocês fazem a recarga depois que o extintor vence?', a: 'Sim. A recarga é feita por empresa parceira registrada no INMETRO, e os planos Essencial e Completo incluem 1 recarga por ano com controle de vencimentos.' },
     ],
   },
 };

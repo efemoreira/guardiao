@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Reveal from '../shared/Reveal';
 import MainLayout from '@/components/layout/MainLayout';
 import ServiceWhatsAppCta from './ServiceWhatsAppCta';
 import { servicePages, ServicePageKey } from '@/lib/servicePages';
@@ -94,7 +95,7 @@ export default function ServicePage({ path }: { path: ServicePageKey }) {
       <section className="site-section bg-white">
         <div className="site-shell max-w-3xl space-y-10">
           {page.sections.map(section => (
-            <div key={section.title}>
+            <Reveal key={section.title}>
               <h2 className="text-2xl font-bold tracking-tight text-secondary">{section.title}</h2>
               {section.paragraphs?.map(p => <p key={p} className="mt-3 text-slate-700">{p}</p>)}
               {section.items && (
@@ -102,7 +103,7 @@ export default function ServicePage({ path }: { path: ServicePageKey }) {
                   {section.items.map(item => <li key={item}>{item}</li>)}
                 </ul>
               )}
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>

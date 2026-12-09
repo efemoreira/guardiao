@@ -32,6 +32,6 @@ export default function GoogleAnalytics() {
       gtag('js', new Date());
       gtag('config', '${GA_MEASUREMENT_ID}');
     `}</Script>
-    <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} strategy="afterInteractive" />
+    <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} strategy="lazyOnload" />
   </>;
 }

@@ -45,7 +45,7 @@ export default function LandingHero({ campaign = false }: { campaign?: boolean }
           {campaign && <p className="mt-4 text-sm text-slate-300">Também fazemos inspeção gratuita, conforme o local e a agenda.</p>}
         </div>
         <figure className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-slate-800 md:aspect-[5/4]">
-          <Image src={campaign ? '/img/servicos/inspecao-campanha.webp' : '/img/servicos/inspecao-ilustrativa.webp'} alt={campaign ? 'Técnica confere o manômetro de um extintor no hall de um prédio' : 'Técnico com prancheta observa um extintor na parede de um condomínio'} fill priority sizes="(min-width: 1152px) 500px, (min-width: 768px) 45vw, 100vw" className="object-cover object-center" />
+          <Image src={campaign ? '/img/servicos/inspecao-campanha-900.webp' : '/img/servicos/inspecao-ilustrativa-900.webp'} alt={campaign ? 'Técnica confere o manômetro de um extintor no hall de um prédio' : 'Técnico com prancheta observa um extintor na parede de um condomínio'} fill priority sizes="(min-width: 1152px) 500px, (min-width: 768px) 45vw, 100vw" className="object-cover object-center" />
           <figcaption className="absolute bottom-3 right-3 rounded bg-secondary px-2 py-1 text-xs text-white">Imagem ilustrativa</figcaption>
         </figure>
       </div>
