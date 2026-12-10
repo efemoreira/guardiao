@@ -19,7 +19,7 @@ export default function ServiceWhatsAppCta({ text, message, location }: Props) {
       target="_blank"
       rel="noopener noreferrer"
       onClick={() => trackWhatsAppClick(location)}
-      className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-green-700 px-5 py-2 font-bold text-white hover:bg-green-800"
+      className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-green-700 px-5 py-2 font-bold text-white hover:bg-green-800 sm:w-auto"
     >
       <Icon icon="FaWhatsapp" className="shrink-0" />
       {text}

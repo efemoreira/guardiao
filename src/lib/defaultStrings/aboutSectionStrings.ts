@@ -30,5 +30,5 @@ export const aboutSectionStrings: AboutSectionStrings = {
     }
   ],
   buttonText: 'Entenda Nosso Processo',
-  buttonLink: '/#features'
+  buttonLink: '/#about'
 };
