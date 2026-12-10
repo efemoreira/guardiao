@@ -49,20 +49,20 @@ export default function ServicePage({ path }: { path: ServicePageKey }) {
   const page = servicePages[path];
   const others = (Object.keys(servicePages) as ServicePageKey[]).filter(p => p !== path);
   return (
-    <MainLayout>
+    <MainLayout whatsappBar={{ label: page.ctaText, message: page.whatsappMessage, location: `${page.trackingLocation}_sticky` }}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema(path)).replace(/</g, '\\u003c') }}
       />
       <section className="site-section bg-secondary text-white">
         <div className="site-shell">
-          <nav aria-label="Trilha" className="mb-4 text-sm text-slate-300">
-            <Link href="/" className="hover:text-white">Início</Link> <span aria-hidden="true">›</span> {page.serviceName}
+          <nav aria-label="Trilha" className="mb-2 flex flex-wrap items-center text-sm text-slate-300">
+            <Link href="/" className="inline-flex min-h-11 min-w-11 items-center pr-2 hover:text-white">Início</Link> <span aria-hidden="true" className="pr-2">›</span> <span>{page.serviceName}</span>
           </nav>
           <h1 className="text-3xl font-bold tracking-tight md:text-5xl">{page.h1}</h1>
           <p className="mt-4 max-w-3xl text-lg text-slate-200">{page.intro}</p>
           <div className="mt-6">
-            <ServiceWhatsAppCta text={page.ctaText} message={page.whatsappMessage} location={`${page.trackingLocation}_hero`} variant="light" />
+            <ServiceWhatsAppCta text={page.ctaText} message={page.whatsappMessage} location={`${page.trackingLocation}_hero`} />
           </div>
         </div>
       </section>
@@ -127,15 +127,15 @@ export default function ServicePage({ path }: { path: ServicePageKey }) {
           <h2 className="text-2xl font-bold tracking-tight md:text-3xl">Fale com a Guardião pelo WhatsApp</h2>
           <p className="mt-3 text-slate-200">Atendemos Fortaleza e região metropolitana.</p>
           <div className="mt-6">
-            <ServiceWhatsAppCta text={page.ctaText} message={page.whatsappMessage} location={`${page.trackingLocation}_final`} variant="light" />
+            <ServiceWhatsAppCta text={page.ctaText} message={page.whatsappMessage} location={`${page.trackingLocation}_final`} />
           </div>
           <nav aria-label="Outros serviços" className="mt-10 border-t border-white/20 pt-6">
             <h2 className="text-lg font-bold">Outros serviços</h2>
-            <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-slate-200">
+            <ul className="mt-2 flex flex-wrap gap-x-6 text-slate-200">
               {others.map(p => (
-                <li key={p}><Link href={p} className="underline hover:text-white">{servicePages[p].serviceName}</Link></li>
+                <li key={p}><Link href={p} className="inline-flex min-h-11 items-center underline hover:text-white">{servicePages[p].serviceName}</Link></li>
               ))}
-              <li><Link href="/#pricing" className="underline hover:text-white">Planos de manutenção</Link></li>
+              <li><Link href="/#pricing" className="inline-flex min-h-11 items-center underline hover:text-white">Planos de manutenção</Link></li>
             </ul>
           </nav>
         </div>

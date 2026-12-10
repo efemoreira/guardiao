@@ -7,7 +7,7 @@ import { CONTACT } from '@/lib/catalog';
 import Footer from '../layout/Footer';
 import BrandMark from '../shared/BrandMark';
 import WhatsAppFloatingButton from '../shared/WhatsAppFloatingButton';
-import MobileStickyCta from './MobileStickyCta';
+import StickyWhatsAppBar from '../shared/StickyWhatsAppBar';
 import { trackWhatsAppClick } from '../../lib/analytics';
 import { generateWhatsAppLink } from '../../lib/utils/utils';
 
@@ -24,7 +24,7 @@ const AnuncioLayout: React.FC<AnuncioLayoutProps> = ({ children, campaign = fals
     <>
       <header className="border-b border-white/10 bg-secondary py-3">
         <div className="site-shell flex items-center justify-between gap-3">
-          <Link href="/" className="flex items-center gap-3 text-lg font-bold text-white sm:text-xl">
+          <Link href="/" className="flex min-h-11 items-center gap-3 text-lg font-bold text-white sm:text-xl">
             <BrandMark className="size-11 shrink-0 rounded-md" />
             <span>Guardião <span className="text-red-300">Extintores</span></span>
           </Link>
@@ -43,13 +43,11 @@ const AnuncioLayout: React.FC<AnuncioLayoutProps> = ({ children, campaign = fals
       </header>
       <main id="conteudo">{children}</main>
       <Footer />
-      {/* Espaço no mobile para a barra sticky não cobrir o final do conteúdo */}
-      {campaign && <div className="h-[calc(5rem+env(safe-area-inset-bottom))] md:hidden" aria-hidden="true" />}
-      {campaign && (
-        <>
-          <WhatsAppFloatingButton desktopOnly />
-          <MobileStickyCta />
-        </>
+      {campaign && <WhatsAppFloatingButton desktopOnly />}
+      {campaign ? (
+        <StickyWhatsAppBar label="Agendar inspeção pelo WhatsApp" message="Oi! Quero agendar a inspeção gratuita dos meus extintores." location="sticky_mobile" />
+      ) : (
+        <StickyWhatsAppBar label="Prefere falar direto? Abrir o WhatsApp" variant="quiet" message="Oi! Vim pelo site da Guardião e quero ajuda para fazer um orçamento de extintores." location="quote_sticky" />
       )}
     </>
   );

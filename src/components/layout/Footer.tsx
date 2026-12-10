@@ -75,10 +75,10 @@ const ContactSection: React.FC<{ contactInfo: ContactInfo; socialMediaLinks: Soc
   contactInfo, 
   socialMediaLinks 
 }) => (
-  <div className="min-w-0">
-    <h2 className="mb-4 text-lg font-bold">Entre em contato</h2>
-    <address className="space-y-3 not-italic text-slate-200">
-      <p className="flex items-center gap-3"><Icon icon="FaMapMarkerAlt" className="shrink-0 text-red-200" />{contactInfo.address}</p>
+  <div className="col-span-2 min-w-0 md:col-span-1">
+    <h2 className="mb-2 text-lg font-bold">Entre em contato</h2>
+    <address className="space-y-1 not-italic text-slate-200">
+      <p className="flex min-h-8 items-center gap-3"><Icon icon="FaMapMarkerAlt" className="shrink-0 text-red-200" />{contactInfo.address}</p>
       <a
         href={generateWhatsAppLink(contactInfo.phone, 'Olá! Gostaria de saber mais sobre os serviços da Guardião Extintores.')}
         target="_blank"
@@ -100,12 +100,12 @@ const ContactSection: React.FC<{ contactInfo: ContactInfo; socialMediaLinks: Soc
 
 const LinksColumn: React.FC<FooterColumnProps> = ({ title, links }) => (
   <div>
-    <h2 className="mb-3 text-lg font-bold">{title}</h2>
+    <h2 className="mb-1 text-lg font-bold">{title}</h2>
     {links.map((link, index) => (
       <Link 
         key={index} 
         href={link.url} 
-        className="flex min-h-11 items-center py-2 text-slate-200 hover:text-white hover:underline"
+        className="flex min-h-11 items-center text-slate-200 hover:text-white hover:underline"
       >
         {link.text}
       </Link>
@@ -138,16 +138,16 @@ const NewsletterSection: React.FC<{ title: string; text: string; placeholder: st
 );
 
 const CopyrightSection: React.FC<{ copyright: CopyrightInfo }> = ({ copyright }) => (
-  <div className="border-t border-white/15 py-5" style={{ position: 'relative', zIndex: 2 }}>
+  <div className="border-t border-white/15 py-4" style={{ position: 'relative', zIndex: 2 }}>
     <div className="site-shell grid gap-4 md:grid-cols-[1.3fr_1fr]">
       <div className="min-w-0">
-        <Link href="/" className="mb-2 inline-flex items-center gap-2 text-red-300 hover:underline">
+        <Link href="/" className="mb-2 inline-flex min-h-11 items-center gap-2 text-red-300 hover:underline">
           <BrandMark className="size-10 shrink-0 rounded-md" />
           {copyright.companyName}
         </Link>
         <p>&copy; {new Date().getFullYear()} Todos os Direitos Reservados.</p>
         {copyright.cnpj && (
-          <p className="text-sm text-gray-400">FELIPE SILVA MOREIRA · Faço por Você - Serviços · CNPJ: {copyright.cnpj}</p>
+          <p className="text-sm text-slate-300">FELIPE SILVA MOREIRA · Faço por Você - Serviços · CNPJ: {copyright.cnpj}</p>
         )}
       </div>
       <div className="flex flex-wrap items-start gap-x-4 text-sm text-slate-200 md:justify-end">
@@ -189,7 +189,7 @@ const getGridColumnsClass = (columnsCount: number): string => {
     case 2:
       return "grid grid-cols-1 md:grid-cols-2";
     case 3:
-      return "grid grid-cols-1 md:grid-cols-3";
+      return "grid grid-cols-2 md:grid-cols-3";
     case 4:
     default:
       return "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4";
@@ -294,7 +294,7 @@ const Footer: React.FC<FooterProps> = (props) => {
       )}
       {showColumnsSection && (
         <div className="site-shell" style={{ position: 'relative', zIndex: 2 }}>
-          <div className={`${gridClass} ${columns.length > 1 ? 'gap-6 lg:gap-10' : ''} py-9 md:py-12`}>
+          <div className={`${gridClass} ${columns.length > 1 ? 'gap-6 lg:gap-10' : ''} py-6 md:py-12`}>
             {columns}
           </div>
         </div>

@@ -36,7 +36,7 @@ const SocialProofSection: React.FC<SocialProofSectionProps> = ({
                 <Icon icon={segment.icon} className="text-secondary text-xl" />
               </div>
               <p className="font-bold text-gray-900 text-sm">{segment.label}</p>
-              {segment.detail && <p className="text-xs text-gray-500 mt-1">{segment.detail}</p>}
+              {segment.detail && <p className="text-sm text-gray-500 mt-1">{segment.detail}</p>}
             </Reveal>
           ))}
         </div>

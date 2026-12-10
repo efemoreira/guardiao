@@ -27,7 +27,6 @@ export const navbarStrings: NavbarStrings = {
   items: [
     { id: 'servicos', label: 'Serviços', type: 'section' },
     { id: 'pricing', label: 'Planos', type: 'section' },
-    { id: 'how-it-works', label: 'Como funciona', type: 'section' },
     { id: 'about', label: 'Sobre', type: 'section' },
     { id: 'faq', label: 'Dúvidas', type: 'section' },
   ],

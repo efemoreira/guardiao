@@ -17,7 +17,7 @@ export default function PlanSimulator() {
         <label className="flex items-center gap-2 rounded-lg bg-slate-50 p-3"><input type="checkbox" checked={annual} onChange={e => setAnnual(e.target.checked)} />Mostrar valor anual à vista</label>
       </div>
       <p id="simulator-help" className="mt-3 text-sm text-slate-600">{PLAN_ELIGIBILITY}</p>
-      <label className="mt-3 flex items-start gap-2 text-sm text-slate-600"><input type="checkbox" checked={special} onChange={e => setSpecial(e.target.checked)} className="mt-1" />Tenho CO₂, Classe K, outras capacidades ou não sei o tipo.</label>
+      <label className="mt-1 flex min-h-11 items-start gap-2 py-2 text-sm text-slate-600"><input type="checkbox" checked={special} onChange={e => setSpecial(e.target.checked)} className="mt-1" />Tenho CO₂, Classe K, outras capacidades ou não sei o tipo.</label>
       {quantity === '' ? null : !valid ? <p role="status" className="mt-4 text-red-800">Informe uma quantidade inteira entre 1 e 9999.</p> : (
         <div className="mt-5 grid gap-4 md:grid-cols-3" aria-live="polite" aria-atomic="true">
           {commercialPlans.map(plan => {

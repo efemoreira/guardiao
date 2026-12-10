@@ -132,5 +132,5 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 
 @utility site-section {
-  padding-block: clamp(2.75rem, 6vw, 4.5rem);
+  padding-block: clamp(2.25rem, 6vw, 4.5rem);
 }

@@ -72,9 +72,7 @@ export const footerStrings: FooterStrings = {
     links: [
       { text: "Sobre Nós", url: "/#about" },
       { text: "Planos", url: "/#pricing" },
-      { text: "Como Funciona", url: "/#how-it-works" },
-      { text: "Política de Privacidade", url: "/privacidade" },
-      { text: "Termos de Serviço", url: "/termos" }
+      { text: "Perguntas frequentes", url: "/#faq" }
     ]
   },
   newsletterTitle: "Newsletter",

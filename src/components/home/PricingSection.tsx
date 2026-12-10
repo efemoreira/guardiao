@@ -49,7 +49,7 @@ export default function PricingSection() {
                   </div>
                 </dl>
                 <details className="mb-4">
-                  <summary className="cursor-pointer py-2 font-semibold text-secondary">Todos os benefícios do {plan.name}</summary>
+                  <summary className="flex min-h-11 cursor-pointer items-center font-semibold text-secondary">Todos os benefícios do {plan.name}</summary>
                   <ul className="list-disc space-y-2 pl-5 pt-2 text-sm text-slate-700">
                     {plan.features.map(feature => <li key={feature}>{feature}</li>)}
                   </ul>

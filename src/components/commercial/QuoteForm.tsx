@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState } from 'react';
 import Link from 'next/link';
+import { Icon } from '@/utils/IconUtil';
 import { commercialPlans, CONTACT, calculatePlan, formatBRL, PLAN_ELIGIBILITY, PlanKey } from '@/lib/catalog';
 import { generateWhatsAppLink } from '@/lib/utils/utils';
 import { trackEvent, trackWhatsAppClick } from '@/lib/analytics';
@@ -69,24 +70,15 @@ export default function QuoteForm() {
       <div className="site-shell grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] lg:gap-10">
         <div className="max-w-lg">
           <h1 className="text-balance text-3xl font-bold tracking-tight text-secondary md:text-4xl">Orçamento de extintores</h1>
-          <a
-            href={generateWhatsAppLink(CONTACT.whatsapp, 'Oi! Vim pelo site da Guardião e quero ajuda para fazer um orçamento de extintores.')}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => trackWhatsAppClick('quote_direct')}
-            className="mt-4 inline-flex rounded-lg bg-green-700 px-5 py-3 font-bold text-white hover:bg-green-800"
-          >
-            Pedir orçamento no WhatsApp
-          </a>
-          <p className="mt-4 text-slate-600">Use o formulário para preparar um resumo do pedido e enviar na conversa.</p>
+          <p className="mt-3 text-slate-600">Preencha o formulário: ao final, o resumo do pedido abre pronto no WhatsApp para você enviar à equipe.</p>
         </div>
         <form onSubmit={submit} onChange={() => setPreparedLink('')} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-8">
           <fieldset>
             <legend className="mb-3 font-semibold text-secondary">1. Escolha o atendimento</legend>
             <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
               {intents.map(item => (
-                <label key={item.key} className={`cursor-pointer rounded-xl border p-3 ${intent === item.key ? 'border-red-700 bg-red-50' : 'border-slate-200'}`}>
-                  <input type="radio" name="service" value={item.key} checked={intent === item.key} onChange={() => setIntent(item.key)} className="mr-2 accent-red-700" />
+                <label key={item.key} className={`min-h-11 cursor-pointer rounded-xl border p-3 ${intent === item.key ? 'border-red-700 bg-red-50' : 'border-slate-200'}`}>
+                  <input type="radio" name="service" value={item.key} checked={intent === item.key} onChange={() => setIntent(item.key)} className="mr-2 size-4 accent-red-700" />
                   <span className="font-semibold text-secondary">{item.title}</span>
                   <span className="mt-1 block text-sm text-slate-600">{item.detail}</span>
                 </label>
@@ -97,7 +89,7 @@ export default function QuoteForm() {
             <div>
               <label htmlFor="quote-quantity" className="font-semibold text-secondary">2. Quantos extintores?</label>
               <input id="quote-quantity" type="number" min="1" max="9999" step="1" required={!unknown} disabled={unknown} value={unknown ? '' : quantity} onChange={e => setQuantity(e.target.value)} className={`${fieldClass} disabled:bg-slate-100`} placeholder="Ex.: 10" />
-              <label className="mt-3 flex items-center gap-2 text-sm text-slate-600"><input type="checkbox" checked={unknown} onChange={e => setUnknown(e.target.checked)} />Ainda não sei a quantidade</label>
+              <label className="mt-1 flex min-h-11 items-center gap-2 text-sm text-slate-600"><input type="checkbox" className="size-4" checked={unknown} onChange={e => setUnknown(e.target.checked)} />Ainda não sei a quantidade</label>
             </div>
             <label htmlFor="quote-location" className="font-semibold text-secondary">3. Cidade e bairro
               <input id="quote-location" required maxLength={150} pattern=".*\S.*" value={location} onChange={e => setLocation(e.target.value)} className={fieldClass} placeholder="Ex.: Fortaleza, Aldeota" autoComplete="address-level2" />
@@ -111,18 +103,27 @@ export default function QuoteForm() {
                 <label>Pagamento<select aria-label="Pagamento" value={payment} onChange={e => setPayment(e.target.value)} disabled={plan === 'vigia'} className={fieldClass}><option value="mensal">Mensal por extintor</option><option value="anual">Anual à vista</option></select></label>
               </div>
               <p className="mt-3 text-sm text-slate-600">{plan === 'vigia' ? 'Vigia: valor único de R$ 99/ano, sem recarga inclusa.' : PLAN_ELIGIBILITY}</p>
-              {plan !== 'vigia' && <label className="mt-3 flex items-start gap-2 text-sm"><input type="checkbox" checked={eligible} onChange={e => setEligible(e.target.checked)} className="mt-1" />Meus equipamentos estão nos tipos e capacidades acima. Se não souber, a equipe avalia antes de calcular.</label>}
+              {plan !== 'vigia' && <label className="mt-1 flex min-h-11 items-start gap-2 py-2 text-sm"><input type="checkbox" checked={eligible} onChange={e => setEligible(e.target.checked)} className="mt-1 size-4" />Meus equipamentos estão nos tipos e capacidades acima. Se não souber, a equipe avalia antes de calcular.</label>}
             </fieldset>
           )}
           <label htmlFor="quote-details" className="mt-6 block font-semibold text-secondary">Algo que devemos saber? <span className="font-normal text-slate-500">(opcional)</span>
             <textarea id="quote-details" maxLength={600} rows={2} value={details} onChange={e => setDetails(e.target.value)} className={fieldClass} placeholder="Tipo, capacidade, vencimento ou o que você quer avaliar." />
           </label>
           <p className="mt-3 text-sm text-slate-600">Você pode anexar uma foto na conversa do WhatsApp. A inspeção gratuita depende de confirmação de local e agenda.</p>
-          <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <button type="submit" className="rounded-lg bg-red-700 px-6 py-3 font-bold text-white hover:bg-red-800">Preparar pedido e abrir WhatsApp</button>
-            <p className="max-w-sm text-xs text-slate-500">O resumo será compartilhado quando você enviar a mensagem no WhatsApp. <Link href="/privacidade" className="underline">Privacidade</Link></p>
+          <div className="mt-6">
+            <button type="submit" className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-green-700 px-6 py-3 font-bold text-white hover:bg-green-800 sm:w-auto"><Icon icon="FaWhatsapp" />Enviar resumo pelo WhatsApp</button>
+            <p className="mt-3 max-w-sm text-sm text-slate-600">O resumo será compartilhado quando você enviar a mensagem no WhatsApp. <Link href="/privacidade" className="inline-flex min-h-11 items-center underline">Privacidade</Link></p>
+            <a
+              href={generateWhatsAppLink(CONTACT.whatsapp, 'Oi! Vim pelo site da Guardião e quero ajuda para fazer um orçamento de extintores.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackWhatsAppClick('quote_direct')}
+              className="hidden min-h-11 items-center text-slate-600 underline underline-offset-4 hover:text-secondary md:inline-flex"
+            >
+              Prefere falar direto? Abrir o WhatsApp
+            </a>
           </div>
-          {preparedLink && <p role="status" className="mt-5 rounded-lg bg-green-50 p-4 text-green-900">Seu resumo está pronto. <a href={preparedLink} target="_blank" rel="noopener noreferrer" className="font-bold underline">Continuar no WhatsApp</a>. Envie a mensagem para a equipe receber o pedido.</p>}
+          {preparedLink && <p role="status" className="mt-5 rounded-lg bg-green-50 p-4 text-green-900">Seu resumo está pronto. <a href={preparedLink} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-bold underline">Continuar no WhatsApp</a>. Envie a mensagem para a equipe receber o pedido.</p>}
         </form>
       </div>
     </section>

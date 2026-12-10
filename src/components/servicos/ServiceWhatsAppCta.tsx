@@ -3,26 +3,25 @@
 import { CONTACT } from '@/lib/catalog';
 import { trackWhatsAppClick } from '@/lib/analytics';
 import { generateWhatsAppLink } from '@/lib/utils/utils';
+import { Icon } from '@/utils/IconUtil';
 
 interface Props {
   text: string;
   message: string;
   location: string;
-  variant?: 'primary' | 'light';
 }
 
-export default function ServiceWhatsAppCta({ text, message, location, variant = 'primary' }: Props) {
-  const style = variant === 'primary'
-    ? 'bg-primary text-white hover:bg-red-800'
-    : 'bg-white text-secondary hover:bg-slate-100';
+// Mesmo botão verde com ícone das demais páginas (reconhecimento do "botão do WhatsApp").
+export default function ServiceWhatsAppCta({ text, message, location }: Props) {
   return (
     <a
       href={generateWhatsAppLink(CONTACT.whatsapp, message)}
       target="_blank"
       rel="noopener noreferrer"
       onClick={() => trackWhatsAppClick(location)}
-      className={`inline-flex min-h-11 items-center rounded-lg px-5 py-3 font-bold ${style}`}
+      className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-green-700 px-5 py-2 font-bold text-white hover:bg-green-800"
     >
+      <Icon icon="FaWhatsapp" className="shrink-0" />
       {text}
     </a>
   );

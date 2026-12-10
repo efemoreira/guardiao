@@ -4,6 +4,7 @@ import React, { ReactNode } from 'react';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import BackToTopButton from '../shared/BackToTopButton';
+import StickyWhatsAppBar, { StickyWhatsAppBarProps } from '../shared/StickyWhatsAppBar';
 
 export interface NavItem {
   id: string;
@@ -24,13 +25,16 @@ interface MainLayoutProps {
     phone: string;
     icon: string;
   };
+  /** Barra fixa de WhatsApp: texto, mensagem e rótulo do evento próprios da página. */
+  whatsappBar?: StickyWhatsAppBarProps;
 }
 
 const MainLayout: React.FC<MainLayoutProps> = ({ 
   children, 
   navItems,
   navLogo,
-  navContactInfo
+  navContactInfo,
+  whatsappBar
 }) => {
   return (
     <>
@@ -43,6 +47,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({
         {children}
       </main>
       <Footer />
+      <StickyWhatsAppBar {...whatsappBar} />
       <BackToTopButton />
     </>
   );

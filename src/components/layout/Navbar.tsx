@@ -25,7 +25,7 @@ export default function Navbar({
   return (
     <header className="sticky top-0 z-50 border-t-4 border-primary bg-white shadow-navbar">
       <nav aria-label="Navegação principal" className="site-shell relative flex min-h-16 items-center gap-3">
-        <Link href={logo.path} onClick={() => setIsMenuOpen(false)} className="flex shrink-0 items-center gap-2 text-secondary">
+        <Link href={logo.path} onClick={() => setIsMenuOpen(false)} className="flex min-h-11 shrink-0 items-center gap-2 text-secondary">
           <BrandMark className="size-10 shrink-0 rounded-md" />
           <span>
             <span className="block text-xl font-bold leading-none">{logo.text}</span>

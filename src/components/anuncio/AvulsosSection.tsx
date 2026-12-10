@@ -12,6 +12,8 @@ interface AvulsosSectionProps {
   ctaText?: string;
   ctaLink?: string;
   ctaMessage?: string;
+  /** Home: tabela recolhida, sem descrição nem botão extra. */
+  compact?: boolean;
 }
 
 const AvulsosSection: React.FC<AvulsosSectionProps> = ({
@@ -22,17 +24,18 @@ const AvulsosSection: React.FC<AvulsosSectionProps> = ({
   ctaText = avulsosSectionStrings.ctaText,
   ctaLink = avulsosSectionStrings.ctaLink,
   ctaMessage = avulsosSectionStrings.ctaMessage,
+  compact = false,
 }) => {
   return (
     <section className="site-section bg-slate-50">
       <div className="site-shell">
-        <div className="mb-6">
-          <h2 className="text-3xl font-bold tracking-tight text-secondary md:text-4xl">{title}</h2>
-          <p className="mt-3 text-slate-600">{description}</p>
+        <div className={compact ? 'mb-3' : 'mb-6'}>
+          <h2 className={`font-bold tracking-tight text-secondary ${compact ? 'text-2xl md:text-4xl' : 'text-3xl md:text-4xl'}`}>{title}</h2>
+          <p className={`${compact ? 'mt-2' : 'mt-3'} text-slate-600`}>{description}</p>
         </div>
 
-        <details open className="rounded-xl border border-slate-200 bg-white">
-          <summary className="cursor-pointer px-4 py-4 font-semibold text-secondary">Ver preços de recarga e outros serviços</summary>
+        <details open={!compact} className="rounded-xl border border-slate-200 bg-white">
+          <summary className="flex min-h-11 cursor-pointer items-center px-4 py-2 font-semibold text-secondary">Ver preços de recarga e outros serviços</summary>
           <table className="w-full text-left text-sm sm:text-base">
             <thead className="border-y border-slate-200 bg-slate-50 text-secondary">
               <tr>
@@ -50,9 +53,9 @@ const AvulsosSection: React.FC<AvulsosSectionProps> = ({
             </tbody>
           </table>
         </details>
-        <p className="text-sm text-gray-500 mt-4">{note}</p>
+        <p className="mt-3 text-sm text-slate-600">{note}</p>
 
-        <div className="mt-6">
+        {!compact && <div className="mt-6">
           <Link
             href={generateWhatsAppLink(ctaLink, ctaMessage)}
             target="_blank"
@@ -62,7 +65,7 @@ const AvulsosSection: React.FC<AvulsosSectionProps> = ({
           >
             {ctaText}
           </Link>
-        </div>
+        </div>}
       </div>
     </section>
   );

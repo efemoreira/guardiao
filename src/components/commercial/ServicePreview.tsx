@@ -14,7 +14,7 @@ export default function ServicePreview() {
           <a href={generateWhatsAppLink(CONTACT.whatsapp, 'Oi! Gostaria de agendar uma inspeção dos meus extintores.')} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppClick('service_preview')} className="mt-5 inline-block font-semibold text-red-700 underline underline-offset-4">Pedir inspeção pelo WhatsApp</a>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4"><h3 className="font-bold text-secondary">Inventário do imóvel</h3><span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-600">Exemplo fictício</span></div>
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4"><h3 className="font-bold text-secondary">Inventário do imóvel</h3><span className="rounded-full bg-white px-3 py-1 text-sm font-semibold text-slate-600">Exemplo fictício</span></div>
           <dl className="mt-4 grid grid-cols-2 gap-4 text-sm">
             <div><dt className="text-slate-500">Equipamento</dt><dd className="mt-1 font-bold text-secondary">ABC · 6 kg</dd></div>
             <div><dt className="text-slate-500">Localização</dt><dd className="mt-1 font-bold text-secondary">Hall de entrada</dd></div>
@@ -22,7 +22,7 @@ export default function ServicePreview() {
             <div><dt className="text-slate-500">Próximo passo</dt><dd className="mt-1 font-bold text-secondary">Conferir vencimento</dd></div>
           </dl>
           <ol className="mt-5 space-y-3 border-t border-slate-200 pt-4 text-sm text-slate-600"><li>01 · Cadastrar e identificar o equipamento</li><li>02 · Registrar inspeção e serviço executado</li><li>03 · Organizar comprovantes e próximo atendimento</li></ol>
-          <p className="mt-4 text-xs text-slate-500">Demonstração da organização dos dados. Não é um laudo ou um registro de cliente real.</p>
+          <p className="mt-4 text-sm text-slate-500">Demonstração da organização dos dados. Não é um laudo ou um registro de cliente real.</p>
         </div>
       </div>
     </section>
