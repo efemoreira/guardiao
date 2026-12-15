@@ -1,4 +1,7 @@
 import type { Metadata } from 'next';
+import { formatBRL, services } from './catalog';
+
+const minimumRefillPrice = formatBRL(Math.min(...services.filter(s => s.name.startsWith('Recarga')).map(s => s.price)));
 
 export const SITE_URL = 'https://guardiaoextintores.com.br';
 export const SITE_NAME = 'Guardião Extintores';
@@ -24,7 +27,7 @@ export const sitePages = {
     title: 'Venda e recarga de extintores em Fortaleza',
     description: 'Compre extintores, solicite recarga ou agende uma inspeção em Fortaleza e região metropolitana. Compare os planos e peça orçamento pelo WhatsApp.',
     image: inspectionImage,
-    updated: '2026-12-09',
+    updated: '2026-12-14',
   },
   '/anuncio': {
     title: 'Compra e recarga de extintores em Fortaleza',
@@ -54,22 +57,28 @@ export const sitePages = {
     updated: '2026-12-09',
   },
   '/recarga-de-extintores-fortaleza': {
-    title: 'Recarga de extintores em Fortaleza: preços',
-    description: 'Recarga de extintor ABC, BC, CO2 e água em Fortaleza a partir de R$ 70, com selo INMETRO, nota e laudo. Retirada no local. Peça pelo WhatsApp.',
+    title: `Recarga de extintores Fortaleza: desde ${minimumRefillPrice.replace(',00', '')}`,
+    description: 'Confira preços de recarga ABC, BC, CO₂ e água. Retirada e devolução a combinar em Fortaleza e região. Serviço via parceiro registrado no INMETRO. Peça orçamento.',
     image: inspectionImage,
-    updated: '2026-12-09',
+    updated: '2026-12-14',
   },
   '/inspecao-e-manutencao-de-extintores': {
     title: 'Inspeção e manutenção de extintores em Fortaleza',
     description: 'Inspeção gratuita de extintores com laudo em Fortaleza: validade, pressão, lacre e sinalização. Recarga, placas e planos de manutenção.',
     image: inspectionImage,
-    updated: '2026-12-09',
+    updated: '2026-12-14',
   },
   '/certificado-de-conformidade-cbmce': {
     title: 'Extintores para o Certificado de Conformidade do CBMCE',
     description: 'Prepare os extintores para a vistoria do Corpo de Bombeiros do Ceará: recarga, placas, demarcação de solo e assessoria de Certificado de Conformidade.',
     image: inspectionImage,
-    updated: '2026-12-09',
+    updated: '2026-12-14',
+  },
+  '/extintores-para-condominios-fortaleza': {
+    title: 'Manutenção de extintores para condomínios em Fortaleza',
+    description: 'Inspeção, recarga e controle de vencimentos para síndicos e administradoras em Fortaleza. Compare serviços avulsos e planos e peça uma proposta.',
+    image: inspectionImage,
+    updated: '2026-12-14',
   },
   '/privacidade': {
     title: 'Política de Privacidade',

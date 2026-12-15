@@ -61,6 +61,7 @@ export const footerStrings: FooterStrings = {
       { text: "Inspeção de Extintores", url: "/inspecao-e-manutencao-de-extintores" },
       { text: "Recarga de Extintores", url: "/recarga-de-extintores-fortaleza" },
       { text: "Certificado CBMCE", url: "/certificado-de-conformidade-cbmce" },
+      { text: "Extintores para Condomínios", url: "/extintores-para-condominios-fortaleza" },
       { text: "Venda de Extintores", url: "/venda-de-extintores-fortaleza" },
       { text: "Sinalização de Segurança", url: "/#services" },
       { text: "Treinamento de Incêndio", url: "/#services" },

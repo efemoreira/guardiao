@@ -1,3 +1,5 @@
+import { formatBRL, services } from '../catalog';
+
 export interface FaqItem {
   question: string;
   answer: string;
@@ -15,7 +17,7 @@ export const faqSectionStrings: FaqSectionStrings = {
   items: [
     {
       question: "Quanto custa a recarga de extintores em Fortaleza?",
-      answer: "O valor da recarga de extintores varia de acordo com o tipo e a capacidade do equipamento. O Vigia acompanha vencimentos, sem recarga inclusa. Essencial e Completo incluem recarga de equipamentos elegíveis, além de inspeções. Também atendemos serviços avulsos. Fale com a gente no WhatsApp para um orçamento personalizado."
+      answer: `A recarga de BC 4 kg custa ${formatBRL(services.find(s => s.id === 4)!.price)}, ABC 4 kg ${formatBRL(services.find(s => s.id === 2)!.price)} e ABC 6 kg ${formatBRL(services.find(s => s.id === 1)!.price)} por extintor. Outras capacidades, peças e deslocamento são confirmados no orçamento pelo WhatsApp. Também há planos com recarga para equipamentos elegíveis.`
     },
     {
       question: "Como agendar a inspeção gratuita?",

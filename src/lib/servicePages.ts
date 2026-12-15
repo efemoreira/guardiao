@@ -5,7 +5,8 @@ export type ServicePageKey =
   | '/recarga-de-extintores-fortaleza'
   | '/inspecao-e-manutencao-de-extintores'
   | '/certificado-de-conformidade-cbmce'
-  | '/venda-de-extintores-fortaleza';
+  | '/venda-de-extintores-fortaleza'
+  | '/extintores-para-condominios-fortaleza';
 
 export interface ServicePageContent {
   h1: string;
@@ -18,7 +19,7 @@ export interface ServicePageContent {
   priceTitle?: string;
   prices?: { name: string; price: string }[];
   priceNote?: string;
-  sections: { title: string; paragraphs?: string[]; items?: string[] }[];
+  sections: { title: string; paragraphs?: string[]; items?: string[]; links?: { label: string; href: string }[] }[];
   faq: { q: string; a: string }[];
 }
 
@@ -29,6 +30,55 @@ const price = (id: number) => {
 };
 
 export const servicePages: Record<ServicePageKey, ServicePageContent> = {
+  '/extintores-para-condominios-fortaleza': {
+    h1: 'Manutenção de extintores para condomínios em Fortaleza',
+    intro: 'Síndicos e administradoras podem reunir inspeção, recarga e controle de vencimentos em um único atendimento. A Guardião atende condomínios em Fortaleza e região metropolitana, com serviços avulsos ou planos conforme os equipamentos do imóvel.',
+    serviceName: 'Extintores para condomínios',
+    serviceDescription: 'Inspeção, gestão de vencimentos e coordenação de recarga de extintores para condomínios em Fortaleza e região metropolitana.',
+    whatsappMessage: 'Olá! Sou responsável por um condomínio e quero uma proposta de manutenção de extintores. Cidade/bairro: . Quantidade aproximada: .',
+    ctaText: 'Pedir proposta para condomínio',
+    trackingLocation: 'seo_condominios',
+    sections: [
+      {
+        title: 'O que enviar para receber a proposta',
+        items: [
+          'Cidade, bairro e nome do condomínio.',
+          'Quantidade de extintores e fotos das etiquetas com tipo e capacidade, se disponíveis.',
+          'Datas de vencimento e pendências já identificadas.',
+          'Nome do responsável pelo acesso e disponibilidade para a inspeção.',
+        ],
+      },
+      {
+        title: 'Do inventário à aprovação do serviço',
+        paragraphs: [
+          'O atendimento começa pela identificação dos equipamentos: onde estão, tipo, capacidade e vencimento. A inspeção aponta as necessidades de recarga, itens de desgaste e sinalização. A visita gratuita com laudo depende da confirmação do local e da agenda.',
+          'Com essas informações, você recebe o escopo para aprovação e pode comparar um serviço pontual com o acompanhamento por plano. A recarga é executada por empresa parceira registrada no INMETRO.',
+        ],
+      },
+      {
+        title: 'Serviço avulso ou plano para o condomínio?',
+        paragraphs: [
+          'O serviço avulso atende quem precisa resolver uma recarga ou uma pendência específica. O plano Vigia organiza lembretes e inclui uma inspeção visual anual, sem recarga. Essencial e Completo incluem duas inspeções por ano e uma recarga anual para cada equipamento elegível.',
+          PLAN_ELIGIBILITY,
+          'O orçamento confirma a quantidade, as condições de retirada e devolução e os serviços adicionais. Informe as necessidades de cobertura do condomínio durante a manutenção para que a equipe avalie o atendimento.',
+        ],
+      },
+      {
+        title: 'Documentos e acompanhamento pelo síndico',
+        paragraphs: [
+          'Mantenha o inventário e os comprovantes de cada serviço organizados para a administradora e para a troca de gestão. Na recarga, a Guardião coordena a entrega de selo, nota e laudo pelo parceiro executor.',
+          'A adequação dos extintores é uma parte da segurança do imóvel. Caso precise de assessoria para o Certificado de Conformidade do CBMCE, informe isso ao solicitar a proposta para avaliar o escopo separadamente.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'É preciso contratar um plano para atender o condomínio?', a: 'Não. É possível contratar inspeção, recarga e outros serviços de forma avulsa. O plano é uma opção para acompanhar vencimentos e os serviços previstos no escopo.' },
+      { q: 'Qual é o preço para um condomínio?', a: 'Depende da quantidade, tipo e capacidade dos extintores e dos serviços necessários. Envie a relação dos equipamentos ou fotos das etiquetas para receber uma proposta. Os preços avulsos de recarga estão na página de recarga.' },
+      { q: 'Atendem administradoras com mais de um condomínio?', a: 'Envie a lista dos imóveis, cidades e quantidades para a equipe avaliar cobertura, agenda e uma proposta para cada necessidade.' },
+      { q: 'A recarga do plano inclui extintores de CO₂?', a: PLAN_ELIGIBILITY },
+    ],
+  },
+
   '/recarga-de-extintores-fortaleza': {
     h1: 'Recarga de extintores em Fortaleza',
     intro: 'Recarga de extintores ABC, BC, CO2 e água para empresas, condomínios e residências em Fortaleza e região metropolitana. A recarga é feita por empresa parceira registrada no INMETRO e você recebe o comprovante com selo, nota e laudo.',
@@ -38,8 +88,8 @@ export const servicePages: Record<ServicePageKey, ServicePageContent> = {
     ctaText: 'Pedir recarga pelo WhatsApp',
     trackingLocation: 'seo_recarga',
     priceTitle: 'Preços de recarga',
-    prices: [1, 2, 3, 4, 5, 6, 7, 8].map(price),
-    priceNote: 'Valores por extintor. Outras capacidades e Classe K têm orçamento específico.',
+    prices: [1, 2, 3, 4, 5, 6, 7].map(price),
+    priceNote: 'Valores por extintor. Retirada, devolução, deslocamento e prazo são confirmados no orçamento. Outras capacidades e Classe K têm orçamento específico.',
     sections: [
       {
         title: 'Como funciona a recarga',
@@ -58,6 +108,13 @@ export const servicePages: Record<ServicePageKey, ServicePageContent> = {
         ],
       },
       {
+        title: 'Atendimento no seu endereço em Fortaleza e região',
+        paragraphs: [
+          'Informe cidade, bairro, quantidade e uma foto da etiqueta pelo WhatsApp. A equipe confirma a cobertura e combina a retirada e a devolução. Atendemos também demandas em Caucaia, Maracanaú, Eusébio, Aquiraz e Pacatuba mediante consulta.',
+          'Antes de autorizar, confirme o valor total, o prazo, eventuais peças e as condições de retirada. Se você precisa manter a cobertura do imóvel durante o serviço, informe isso ao solicitar o orçamento.',
+        ],
+      },
+      {
         title: 'Recarga inclusa nos planos',
         paragraphs: [
           `Nos planos Essencial e Completo, 1 recarga por ano já está inclusa, junto com 2 inspeções e o controle de vencimentos. ${PLAN_ELIGIBILITY}`,
@@ -66,6 +123,7 @@ export const servicePages: Record<ServicePageKey, ServicePageContent> = {
     ],
     faq: [
       { q: 'Quanto custa a recarga de extintor em Fortaleza?', a: `A recarga do extintor ABC de 4 kg custa ${formatBRL(100)} e a do ABC de 6 kg custa ${formatBRL(120)}. BC sai a partir de ${formatBRL(70)}, CO2 a partir de ${formatBRL(130)} e água 10 L por ${formatBRL(85)}.` },
+      { q: 'Vocês retiram e devolvem os extintores?', a: 'A retirada e a devolução são combinadas no orçamento conforme cidade, bairro, quantidade e agenda. Envie o endereço e confirme prazo e deslocamento antes de contratar.' },
       { q: 'A recarga tem certificação?', a: 'Sim. A recarga é feita por empresa parceira registrada no INMETRO e o extintor volta com selo, nota e laudo.' },
       { q: 'Vocês atendem fora de Fortaleza?', a: 'Atendemos Fortaleza e a região metropolitana, como Caucaia, Maracanaú, Eusébio, Aquiraz e Pacatuba. Consulte pelo WhatsApp.' },
       { q: 'Preciso saber o tipo do extintor antes de pedir?', a: 'Não. Pode mandar uma foto da etiqueta pelo WhatsApp ou pedir a inspeção gratuita para identificarmos tipo, capacidade e validade.' },
@@ -91,6 +149,13 @@ export const servicePages: Record<ServicePageKey, ServicePageContent> = {
           'Lacre, pino de segurança, mangueira e mangote',
           'Suporte, altura de instalação e placa de sinalização',
           'Acesso livre ao extintor e demarcação de solo',
+        ],
+      },
+      {
+        title: 'Orçamento de manutenção por equipamento',
+        paragraphs: [
+          'Para cada extintor, registramos tipo, capacidade, localização e a necessidade identificada. Assim, o orçamento separa recarga, substituição de itens e eventual compra de equipamento novo para você aprovar o escopo.',
+          'Envie quantidade, cidade, bairro e fotos das etiquetas. A inspeção gratuita com laudo depende da confirmação do local e da disponibilidade de agenda.',
         ],
       },
       {
@@ -134,8 +199,28 @@ export const servicePages: Record<ServicePageKey, ServicePageContent> = {
           'Começamos com a inspeção gratuita para listar o que falta. Depois fazemos a recarga, instalamos placas e demarcação e orientamos sobre a documentação do Certificado de Conformidade. No plano Completo, o guia de regularização junto ao CBMCE já está incluso.',
         ],
       },
+      {
+        title: 'O que informar ao pedir assessoria',
+        items: [
+          'Cidade, endereço e tipo de uso do imóvel: condomínio, comércio, empresa ou outro.',
+          'Se é uma primeira solicitação ou renovação e se já existe certificado anterior.',
+          'Se há projeto ou relatório de vistoria com pendências para a equipe analisar.',
+          'Quantidade de extintores, fotos das etiquetas e a necessidade de recarga ou sinalização.',
+        ],
+      },
+      {
+        title: 'Assessoria da Guardião e emissão pelo CBMCE',
+        paragraphs: [
+          'A Guardião presta assessoria de organização e acompanhamento e coordena os serviços de extintores contratados. A emissão do documento cabe ao CBMCE conforme o procedimento aplicável. A contratação não garante aprovação e não substitui projeto ou outros serviços técnicos exigidos para o imóvel.',
+          'O enquadramento e os procedimentos devem ser confirmados nos canais oficiais. Consulte as orientações do Corpo de Bombeiros antes de iniciar uma solicitação.',
+        ],
+        links: [
+          { label: 'Orientações oficiais do CBMCE sobre o Certificado de Conformidade', href: 'https://www.ce.gov.br/bombeiros/2023/03/15/o-que-e-o-certificado-de-conformidade-do-corpo-de-bombeiros-e-como-obte-lo/' },
+        ],
+      },
     ],
     faq: [
+      { q: 'A Guardião emite o certificado do Corpo de Bombeiros?', a: 'Não. A Guardião presta assessoria e coordena a adequação dos extintores. O documento é emitido no âmbito do CBMCE, conforme o procedimento aplicável ao imóvel. Contratar a assessoria não garante aprovação.' },
       { q: 'O que é o Certificado de Conformidade do CBMCE?', a: 'É o documento emitido pelo Corpo de Bombeiros Militar do Ceará que atesta que o imóvel atende às exigências de segurança contra incêndio.' },
       { q: 'Quanto custa a assessoria?', a: `A assessoria de Certificado de Conformidade custa ${formatBRL(390)}. Recarga, placas e demarcação são cobradas à parte, conforme a necessidade.` },
       { q: 'Vocês atendem condomínios e empresas?', a: 'Sim. Atendemos condomínios, empresas, comércios e residências em Fortaleza e região metropolitana.' },

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { businessGraph } from '@/app/seoSchemas';
 import Reveal from '../shared/Reveal';
 import MainLayout from '@/components/layout/MainLayout';
 import ServiceWhatsAppCta from './ServiceWhatsAppCta';
@@ -16,6 +17,7 @@ function serviceSchema(path: ServicePageKey) {
   return {
     '@context': 'https://schema.org',
     '@graph': [
+      businessGraph['@graph'][0],
       {
         '@type': 'Service',
         '@id': `${url}#servico`,
@@ -98,6 +100,11 @@ export default function ServicePage({ path }: { path: ServicePageKey }) {
             <Reveal key={section.title}>
               <h2 className="text-2xl font-bold tracking-tight text-secondary">{section.title}</h2>
               {section.paragraphs?.map(p => <p key={p} className="mt-3 text-slate-700">{p}</p>)}
+              {section.links?.map(link => (
+                <p key={link.href} className="mt-3">
+                  <Link href={link.href} className="inline-flex min-h-11 items-center font-semibold text-red-800 underline underline-offset-4">{link.label}</Link>
+                </p>
+              ))}
               {section.items && (
                 <ul className="mt-3 list-disc space-y-2 pl-5 text-slate-700">
                   {section.items.map(item => <li key={item}>{item}</li>)}

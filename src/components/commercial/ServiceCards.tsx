@@ -68,6 +68,10 @@ export default function ServiceCards() {
             </Reveal>
           ))}
         </div>
+        <p className="mt-5 text-slate-700">
+          É síndico ou administrador?{' '}
+          <Link href="/extintores-para-condominios-fortaleza" className="inline-flex min-h-11 items-center font-semibold text-red-800 underline underline-offset-4">Veja a manutenção de extintores para condomínios</Link>.
+        </p>
       </div>
     </section>
   );
